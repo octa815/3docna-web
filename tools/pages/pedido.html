@@ -1,7 +1,6 @@
 <!-- {"title": "Hacer un pedido", "desc": "Pide tus piezas impresas en 3D por 3DOCNA: te confirmamos color, plazo y entrega en menos de 24 horas.", "nav": "pedido", "scripts": ["js/pedido.js"]} -->
   <section class="page-top">
     <div class="wrap">
-      <p class="tag" data-rise>Pedidos</p>
       <h1 class="title" data-split>¿Tienes algo en <span class="hl">mente?</span></h1>
       <p class="lede" data-rise>Envía tu cesta o cuéntanos qué quieres. Te confirmamos color, plazo y precio final antes de imprimir.</p>
     </div>
@@ -23,9 +22,8 @@
 
       <div id="pedido" data-hide-wa>
         <div class="success" id="orderOk" hidden tabindex="-1">
-          <p class="tag">Solicitud enviada</p>
-          <h2>¡Gracias! Ya lo tenemos.</h2>
-          <p>Te respondemos en menos de 24 horas con el presupuesto. Si es urgente, escríbenos por WhatsApp.</p>
+          <h2>Solicitud enviada</h2>
+          <p>Gracias. Te respondemos en menos de 24 horas con el presupuesto. Si es urgente, escríbenos por WhatsApp.</p>
           <a class="btn btn-solid" href="/catalogo.html"><span>Seguir viendo el catálogo</span></a>
         </div>
         <form class="panel form" id="orderForm" name="order" method="POST" action="https://formsubmit.co/3docna@gmail.com" novalidate>
@@ -72,7 +70,7 @@
           <label class="check"><input type="checkbox" id="f-priv" name="acepto_privacidad" value="sí" required> <span>He leído la <a href="/privacidad.html" target="_blank">política de privacidad</a> y acepto que uséis mis datos para responder a esta solicitud. *</span></label>
           <p class="error" data-err-priv></p>
           <button class="btn btn-solid" type="submit" id="orderSend"><span>Enviar solicitud</span></button>
-          <p class="form-note">Respuesta en menos de 24 h · Sin compromiso · No pagas nada ahora</p>
+          <p class="form-note">No pagas nada ahora.</p>
         </form>
       </div>
     </div>

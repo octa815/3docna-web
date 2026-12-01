@@ -115,12 +115,6 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 .oc { color: var(--pink); }
 .na { color: var(--orange); }
 
-.tag {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--ink-2);
-}
-.tag::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--fil-strong); }
 .title {
   font-family: var(--display); font-weight: 700;
   font-size: clamp(2.6rem, 6.6vw, 6.2rem); line-height: 0.95; letter-spacing: -0.035em;
@@ -159,8 +153,6 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 .btn-wa:hover { background: #178a45; }
 .btn-sm { min-height: 42px; padding: 0 18px; font-size: 0.92rem; }
 .link-arrow { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; }
-.link-arrow::after { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--ico-arrow) center / contain no-repeat; mask: var(--ico-arrow) center / contain no-repeat; transition: transform 300ms var(--ease-out); }
-.link-arrow:hover::after { transform: translateX(4px); }
 
 /* ---------- Cabecera ---------- */
 .hdr { position: fixed; inset: 0 0 auto 0; z-index: 200; padding-top: env(safe-area-inset-top, 0px); transition: transform 400ms var(--ease-out); }
@@ -313,7 +305,8 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 /* ---------- Secciones ---------- */
 .sec { position: relative; padding-block: clamp(80px, 11vw, 160px); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-bottom: clamp(36px, 5vw, 70px); }
-.sec-head > div { display: grid; gap: 16px; max-width: 48rem; }
+.sec-head > div, .sec-head > .title { max-width: 48rem; }
+.sec-head > div { display: grid; gap: 16px; }
 
 /* Línea de filamento entre secciones */
 .bead { position: relative; height: 6px; margin-inline: var(--gutter); }
@@ -421,7 +414,6 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
   border-radius: calc(var(--radius) + 10px);
   background: #12161a; color: #f3eff4;
 }
-.season .tag { color: #f3c233; }
 .season .lede { color: #cfc6d2; }
 .season-note { color: #cfc6d2; }
 .season-note strong { color: #fff; }
@@ -818,7 +810,6 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 }
 .work figcaption b { font-family: var(--display); font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.05; letter-spacing: -0.02em; }
 .work figcaption > span:last-child { font-size: 0.92rem; color: rgba(255, 255, 255, 0.85); line-height: 1.45; }
-.work-k { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #f6a26d; }
 .work-play {
   position: absolute; top: 16px; right: 16px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; pointer-events: none;
   background: rgba(10, 8, 12, 0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23fff'/%3E%3C/svg%3E") center / 18px no-repeat;
@@ -867,21 +858,18 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 /* Ideas de regalo */
 .ideas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .idea {
-  position: relative; display: grid; align-content: start; gap: 10px; min-height: 230px; padding: 24px 24px 56px; border-radius: var(--radius);
+  position: relative; display: grid; align-content: start; gap: 10px; padding: 24px; border-radius: var(--radius);
   background: var(--card); border: 1px solid var(--line); text-decoration: none; overflow: hidden; isolation: isolate;
   transition: border-color var(--dur-fast) ease, transform 350ms var(--ease-out), color 300ms ease;
 }
 .idea::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fil-strong); transform: translateY(101%); transition: transform 450ms var(--ease-out); }
-.idea-n { font-family: var(--mono); font-size: 0.8rem; color: var(--pink); }
 .idea b { font-family: var(--display); font-size: 1.6rem; line-height: 1.05; letter-spacing: -0.02em; }
 .idea > span:last-child { color: var(--ink-2); font-size: 0.95rem; }
-.idea::after { content: ""; position: absolute; right: 22px; bottom: 22px; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--ico-arrow) center / contain no-repeat; mask: var(--ico-arrow) center / contain no-repeat; transition: transform 300ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .idea:hover { transform: translateY(-6px); border-color: transparent; color: #fff; }
   .idea:hover::before { transform: none; }
-  .idea:hover .idea-n, .idea:hover > span:last-child { color: rgba(255, 255, 255, 0.92); }
-  .idea:hover::after { transform: translateX(4px); }
-  :root[data-theme="dark"] .idea:hover, :root[data-theme="dark"] .idea:hover .idea-n, :root[data-theme="dark"] .idea:hover > span:last-child { color: #17141a; }
+  .idea:hover > span:last-child { color: rgba(255, 255, 255, 0.92); }
+  :root[data-theme="dark"] .idea:hover, :root[data-theme="dark"] .idea:hover > span:last-child { color: #17141a; }
 }
 .idea:active { transform: scale(0.98); }
 
@@ -905,8 +893,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 }
 @media (max-width: 700px) {
   .ideas { grid-template-columns: minmax(0, 1fr); }
-  .idea { min-height: 0; padding: 22px 56px 22px 22px; }
-  .idea::after { bottom: auto; top: 24px; }
+  .idea { min-height: 0; padding: 22px; }
   .works-strip {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
@@ -1154,6 +1141,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
    Invitaciones con NFC (nov. 2026): formulario a la izquierda, tarjeta 3D y móvil a la derecha.
    En móvil: la vista previa arriba (con pestañas) y el formulario debajo.
    ========================================================================== */
+.inv-estado { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; text-transform: uppercase; }
 .inv-badge { display: inline-block; padding: 3px 10px; margin-right: 6px; border-radius: 999px; background: var(--fil-strong); color: #fff; letter-spacing: 0.06em; }
 .inv-top .title { max-width: 18ch; }
 .inv-nota { margin-top: 14px; max-width: 40em; }
