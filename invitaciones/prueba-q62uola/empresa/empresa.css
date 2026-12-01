@@ -52,7 +52,6 @@ a { color: inherit; }
   padding: clamp(3rem, 8vw, 6rem) max(1.5rem, calc((100vw - var(--ancho)) / 2));
   min-height: calc(100svh - 4rem);
 }
-.antetitulo { color: var(--oro); font-weight: 600; margin-bottom: 1rem; }
 .portada h1 { font: 500 var(--t-5)/1.04 var(--display); letter-spacing: -.01em; text-wrap: balance; }
 .portada h1 em { font-style: italic; color: var(--oro); }
 .entrada { margin-top: 1.4rem; max-width: 34rem; color: color-mix(in srgb, var(--marfil) 90%, transparent); font-size: var(--t-1); }

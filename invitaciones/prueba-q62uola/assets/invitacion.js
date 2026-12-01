@@ -221,7 +221,6 @@
       if (raiz.classList.contains("abierto")) return;
       const despierto = raiz.classList.contains("despierto");
       llamada.querySelector(".llamada-txt").textContent = despierto ? "Tócalo otra vez" : "Toca el sobre";
-      llamada.querySelector("small").textContent = despierto ? "y descubre lo que guarda" : "tu invitación te espera";
       llamada.classList.add("visible");
       raiz.classList.add("llamando");
     }, segundos * 1000);
@@ -319,17 +318,23 @@
      mismo «respuesta_id» y el «tipo» (nueva, cambio o cancelación): la buena es la última de cada id.
      Con base de datos (evento.json "api") y el enlace personal de la tarjeta (?i=CLAVE), la respuesta se guarda y se
      lee en el servidor: se ve y se cambia desde cualquier móvil, y el formulario sabe para quién es y cuántas plazas tiene.
-     Si el servidor no responde, sigue funcionando como sin base de datos. */
+     Si el servidor no responde, sigue funcionando como sin base de datos.
+     Con un enlace general (sin ?i=), el invitado se registra al confirmar: nombre, teléfono y un PIN de 4 cifras.
+     El servidor le da una clave interna que se guarda en el móvil; desde otro móvil entra con teléfono y PIN. */
   const form = $(".rsvp");
   if (form) {
     const estado = $(".rsvp-estado", form);
     const gracias = $(".rsvp-gracias");
     const resumen = $(".rsvp-resumen");
     const cerrado = $(".rsvp-cerrado");
-    const claveInv = (new URLSearchParams(location.search).get("i") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const API = form.dataset.apiUrl, API_CLAVE = form.dataset.apiClave || "";
+    const API = form.dataset.apiUrl, API_CLAVE = form.dataset.apiClave || "", SLUG = form.dataset.slug;
+    const SESION = "rsvp:" + form.getAttribute("name") + ":clave";   // la clave interna del registro, en este móvil
+    const sesion = { leer: () => { try { return localStorage.getItem(SESION) || ""; } catch { return ""; } },
+      poner: (c) => { try { c ? localStorage.setItem(SESION, c) : localStorage.removeItem(SESION); } catch { /* */ } } };
+    let claveInv = (new URLSearchParams(location.search).get("i") || "").toUpperCase().replace(/[^A-Z0-9]/g, "") || (API ? sesion.leer() : "");
     let servidor = !!(API && claveInv), abiertoServidor = null;
-    const CLAVE = "rsvp:" + form.getAttribute("name") + (claveInv ? ":" + claveInv : "");
+    const registro = !!API;   // con base de datos y sin clave: el invitado se registra al confirmar
+    let CLAVE = "rsvp:" + form.getAttribute("name") + (claveInv ? ":" + claveInv : "");
     const limite = form.dataset.limite ? new Date(form.dataset.limite + "T23:59:59") : null;
     const plazoAbierto = () => (abiertoServidor !== null ? abiertoServidor : !limite || Date.now() <= limite.getTime());
     const ETIQUETAS = { nombre: "Nombre", asistencia: "¿Vendrás?", personas: "Personas", acompanantes: "Acompañantes", alergias: "Alergias o menú especial",
@@ -351,7 +356,10 @@
       acompanantes: r.acompanantes || "", alergias: r.alergias || "", autobus: r.autobus || "", cancion: r.cancion || "", mensaje: r.mensaje || "",
     });
     const MENSAJES = { plazo_cerrado: "El plazo para confirmar ya terminó.", demasiadas_personas: "Sois más personas de las que tiene esta invitación.",
-      falta_consentimiento: "Marca la casilla de los datos para poder enviarlo.", demasiados_envios: "Has enviado muchas veces seguidas. Espera un minuto y vuelve a intentarlo.",
+      falta_consentimiento: "Marca la casilla de los datos para poder enviarlo.",
+      telefono_invalido: "Revisa el teléfono: tiene que tener al menos 9 cifras.", pin_invalido: "El PIN tiene que ser de 4 cifras.",
+      ya_registrado: "Este teléfono ya respondió. Entra con tu teléfono y tu PIN para ver o cambiar la respuesta.",
+      datos_incorrectos: "El teléfono o el PIN no coinciden.", bloqueado: "Demasiados intentos. Espera 15 minutos y vuelve a probar.", demasiados_envios: "Has enviado muchas veces seguidas. Espera un minuto y vuelve a intentarlo.",
       datos_invalidos: "Revisa los datos: falta el nombre o hay algo que no es válido.", invitacion_desconocida: "No encontramos esta invitación. Revisa el enlace." };
     const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch { return null; } };
     const guardar = (r) => { try { localStorage.setItem(CLAVE, JSON.stringify(r)); } catch { /* modo privado: no se recuerda */ } };
@@ -391,6 +399,7 @@
         fila.append(dt, dd); dl.append(fila);
       }
       const abierto = plazoAbierto();
+      $(".resumen-salir", resumen).hidden = !(registro && sesion.leer());
       $(".resumen-acciones", resumen).hidden = !abierto;
       const cancelar = $('[data-accion="cancelar"]', resumen);
       cancelar.hidden = !va;   // si ya dijo que no, solo «Cambiar mi respuesta»
@@ -405,7 +414,30 @@
       }
     }
 
+    function usarClave(c) {   // a partir de aquí, este móvil es de este invitado
+      claveInv = c; servidor = true;
+      CLAVE = "rsvp:" + form.getAttribute("name") + ":" + c;
+      sesion.poner(c);
+      $(".rsvp-ya", form).hidden = true;
+      $(".campos-registro", form).hidden = true;
+      form.querySelectorAll(".campos-registro input").forEach((i) => { i.disabled = true; i.required = false; });
+    }
+    function personasHasta(max) {
+      const sel = form.elements.personas;
+      sel.textContent = "";
+      for (let n = 1; n <= max; n++) sel.add(new Option(n === 1 ? "1 persona" : `${n} personas`, String(n)));
+      $(".campo-personas", form).hidden = false;
+    }
+
     async function enviar(campos, tipo) {
+      if (!servidor && registro) {   // primera vez desde el enlace general: se registra y responde a la vez
+        const res = await rpc("registrar", { p_slug: SLUG, p_datos: { ...campos, telefono: form.elements.telefono.value, pin: form.elements.pin.value, consentimiento: true } });
+        abiertoServidor = res.abierto;
+        usarClave(res.clave);
+        const g = { id: res.clave, campos: deServidor(res.respuesta), tipo: res.respuesta.tipo, fecha: res.respuesta.fecha };
+        guardar(g);
+        return g;
+      }
       if (servidor) {
         const res = await rpc("responder", { p_clave: claveInv, p_datos: { ...campos, consentimiento: true, tipo } });
         abiertoServidor = res.abierto;
@@ -437,7 +469,7 @@
       estado.textContent = "Enviando…";
       const campos = {};
       for (const k of Object.keys(ETIQUETAS)) campos[k] = (form.elements[k] && form.elements[k].value) || "";
-      if (!servidor) campos.personas = "";
+      if (!servidor && !registro) campos.personas = "";
       try {
         const r = await enviar(campos, leer() ? "cambio" : "nueva");
         estado.textContent = "";
@@ -452,6 +484,11 @@
 
     resumen.addEventListener("click", async (ev) => {
       const b = ev.target.closest("[data-accion]");
+      if (b && b.dataset.accion === "salir") {   // móvil compartido: olvidar este registro
+        sesion.poner(""); try { localStorage.removeItem(CLAVE); } catch { /* */ }
+        location.reload();
+        return;
+      }
       if (!b || !plazoAbierto()) return;
       const r = leer();
       if (b.dataset.accion === "editar") {
@@ -483,6 +520,42 @@
       }
       sincronizar();
     }
+    // «¿Ya respondiste?»: entrar con teléfono y PIN desde cualquier móvil
+    const entrar = $(".rsvp-entrar");
+    $(".rsvp-ya", form).addEventListener("click", () => { form.hidden = true; entrar.hidden = false; entrar.elements.telefono.focus(); });
+    entrar.querySelector("[data-volver]").addEventListener("click", () => { entrar.hidden = true; form.hidden = false; });
+    entrar.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const est = $(".entrar-estado", entrar), boton = entrar.querySelector('button[type="submit"]');
+      boton.disabled = true; est.textContent = "Comprobando…";
+      try {
+        const res = await rpc("entrar", { p_slug: SLUG, p_telefono: entrar.elements.telefono.value, p_pin: entrar.elements.pin.value });
+        if (res.error) throw Object.assign(new Error(res.error), { codigo: res.error });
+        abiertoServidor = res.abierto;
+        usarClave(res.clave);
+        personasHasta(res.plazas);
+        entrar.hidden = true;
+        if (res.respuesta) {
+          const g = { id: res.clave, campos: deServidor(res.respuesta), tipo: res.respuesta.tipo, fecha: res.respuesta.fecha };
+          guardar(g); verResumen(g, false);
+        } else form.hidden = false;
+      } catch (err) {
+        est.textContent = MENSAJES[err.codigo] || "No se ha podido comprobar. Revisa tu conexión y vuelve a intentarlo.";
+      }
+      boton.disabled = false;
+    });
+    function iniciarRegistro() {   // enlace general: formulario con teléfono y PIN
+      rpc("datos_boda", { p_slug: SLUG }).then((res) => {
+        abiertoServidor = res.abierto;
+        personasHasta(res.max_personas);
+        $(".campos-registro", form).hidden = false;
+        form.querySelectorAll(".campos-registro input").forEach((i) => { i.disabled = false; i.required = true; });
+        $(".rsvp-ya", form).hidden = false;
+        if (!plazoAbierto()) iniciar();
+        sincronizar();
+      }).catch(() => { iniciar(); });   // sin conexión: como sin base de datos
+    }
+
     if (servidor) {
       // con el enlace personal: para quién es, cuántas plazas tiene y qué contestó (desde cualquier móvil)
       rpc("obtener_invitacion", { p_clave: claveInv }).then((res) => {
@@ -499,11 +572,16 @@
         else try { localStorage.removeItem(CLAVE); } catch { /* */ }
         iniciar();
       }).catch((err) => {
+        if (err.codigo === "invitacion_desconocida" && sesion.leer() === claveInv) {   // registro borrado: empezar de cero
+          sesion.poner(""); claveInv = ""; servidor = false; CLAVE = "rsvp:" + form.getAttribute("name");
+          return iniciarRegistro();
+        }
         if (err.codigo === "invitacion_desconocida") { estado.textContent = MENSAJES.invitacion_desconocida; }
         servidor = false;   // sin conexión con la base de datos: como siempre
         iniciar();
       });
-    } else iniciar();
+    } else if (registro) iniciarRegistro();
+    else iniciar();
   }
 
   /* ---------------------------------------------------------------- NÚMERO DE CUENTA */

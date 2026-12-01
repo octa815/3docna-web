@@ -52,7 +52,7 @@
       const tr = document.createElement("tr");
       const est = estadoDe(f);
       const celdas = [
-        f.invitacion + (f.notas ? ` (${f.notas})` : ""),
+        f.invitacion + (f.notas ? ` (${f.notas})` : "") + (f.telefono ? ` · +${f.telefono}` : ""),
         est === "si" ? "Viene" : est === "no" ? "No viene" : "Sin contestar",
         est === "si" ? `${personasDe(f)} de ${f.plazas}` : `— de ${f.plazas}`,
         est === "si" ? f.acompanantes || "" : "", est === "si" ? f.alergias || "" : "", est === "si" ? f.autobus || "" : "",
@@ -79,9 +79,9 @@
   }
 
   function csv() {
-    const cab = ["Invitación", "Plazas", "Estado", "Personas", "Nombre", "Acompañantes", "Alergias o menú", "Autobús", "Canción", "Mensaje", "Notas", "Clave", "Fecha"];
+    const cab = ["Invitación", "Teléfono", "Plazas", "Estado", "Personas", "Nombre", "Acompañantes", "Alergias o menú", "Autobús", "Canción", "Mensaje", "Notas", "Clave", "Fecha"];
     const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const lineas = [cab.map(q).join(";")].concat(filas.map((f) => [f.invitacion, f.plazas,
+    const lineas = [cab.map(q).join(";")].concat(filas.map((f) => [f.invitacion, f.telefono ? "+" + f.telefono : "", f.plazas,
       { si: "Viene", no: "No viene", pendiente: "Sin contestar" }[estadoDe(f)], personasDe(f) || "", f.nombre, f.acompanantes, f.alergias,
       f.autobus, f.cancion, f.mensaje, f.notas, f.clave, f.fecha].map(q).join(";")));
     const blob = new Blob(["﻿" + lineas.join("\r\n")], { type: "text/csv;charset=utf-8" });
