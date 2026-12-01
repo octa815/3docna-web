@@ -1,0 +1,179 @@
+/* Web de la empresa · mismo lenguaje que las invitaciones: noche verde olivo, papel marfil y un solo dorado.
+   Letra: Fraunces (títulos) y Atkinson Hyperlegible Next (texto), tamaños generosos y contraste alto. */
+:root {
+  --noche: #1B2620; --noche-2: #2A3A31; --marfil: #F4EFE6; --papel: #FBF8F2;
+  --tinta: #24302A; --tinta-2: #424C45; --oro: #C9A25E; --oro-osc: #74541C; --lacre: #6A1E28;
+  --linea: color-mix(in srgb, var(--tinta) 16%, transparent);
+  --display: "Fraunces", Georgia, serif;
+  --texto: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --t-0: 1rem; --t-1: 1.1875rem; --t-2: 1.4375rem; --t-3: 1.875rem; --t-4: clamp(2.2rem, 6vw, 3.1rem); --t-5: clamp(2.6rem, 8vw, 4.6rem);
+  --ancho: 72rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--marfil); color: var(--tinta); font: 400 var(--t-1)/1.65 var(--texto); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------------------------------------------------------------- cabecera */
+.cabecera {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .8rem max(1.25rem, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--noche) 92%, transparent); color: var(--marfil);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.marca { font: italic 600 var(--t-2)/1 var(--display); text-decoration: none; color: var(--marfil); }
+.cabecera nav { display: flex; align-items: center; gap: 1.2rem; }
+.cabecera nav a:not(.boton) { text-decoration: none; font-size: var(--t-0); color: color-mix(in srgb, var(--marfil) 88%, transparent); }
+.cabecera nav a:not(.boton):hover { color: var(--oro); }
+@media (max-width: 40rem) { .cabecera nav a:not(.boton) { display: none; } }
+
+/* ---------------------------------------------------------------- botones */
+.botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .9rem 1.5rem;
+  border-radius: 999px; border: 1px solid transparent; font: 600 var(--t-0)/1.2 var(--texto); text-decoration: none; cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.boton-oro { background: var(--oro); color: #1d1a12; }
+.boton-oro:hover { background: color-mix(in srgb, var(--oro) 85%, #fff); }
+.boton-claro-osc { border-color: color-mix(in srgb, var(--marfil) 60%, transparent); color: var(--marfil); }
+.boton-claro-osc:hover { background: color-mix(in srgb, var(--marfil) 12%, transparent); }
+.boton-peq { min-height: 2.6rem; padding: .55rem 1.1rem; }
+
+/* ---------------------------------------------------------------- portada */
+.portada {
+  position: relative; overflow: hidden; color: var(--marfil);
+  background: radial-gradient(55% 60% at 72% 45%, color-mix(in srgb, var(--oro) 20%, transparent), transparent 70%), var(--noche);
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center;
+  padding: clamp(3rem, 8vw, 6rem) max(1.5rem, calc((100vw - var(--ancho)) / 2));
+  min-height: calc(100svh - 4rem);
+}
+.antetitulo { color: var(--oro); font-weight: 600; margin-bottom: 1rem; }
+.portada h1 { font: 500 var(--t-5)/1.04 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.portada h1 em { font-style: italic; color: var(--oro); }
+.entrada { margin-top: 1.4rem; max-width: 34rem; color: color-mix(in srgb, var(--marfil) 90%, transparent); font-size: var(--t-1); }
+.entrada-osc { margin-top: .6rem; max-width: 40rem; color: var(--tinta-2); }
+
+/* la tarjeta impresa, el móvil que se acerca y las ondas del NFC */
+.portada-objeto { position: relative; height: min(70vh, 34rem); }
+.tarjeta-fisica {
+  position: absolute; left: 6%; top: 8%; width: min(58%, 17rem); aspect-ratio: 105 / 148;
+  display: grid; align-content: center; justify-items: center; gap: .9rem; text-align: center;
+  background: linear-gradient(160deg, #fffdf8, var(--marfil) 55%, #e5ded1);
+  border-radius: 4% / 2.8%; color: var(--oro-osc);
+  box-shadow: 0 40px 70px -25px rgba(0, 0, 0, .7), inset 0 0 0 .55rem var(--marfil), inset 0 0 0 calc(.55rem + 1.5px) var(--oro);
+  transform: rotate(-6deg); animation: flota 7s ease-in-out infinite;
+}
+.tf-lema, .tf-fecha { font: 600 .68rem/1 var(--texto); letter-spacing: .2em; }
+.tf-nombres { font: italic 500 clamp(1.5rem, 4vw, 2.2rem)/1.05 var(--display); display: grid; }
+.tf-nombres i { font-size: .7em; }
+.tf-nfc { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1.5px solid var(--oro); display: grid; place-items: center; }
+.tf-nfc span { width: .5rem; height: .5rem; border-radius: 50%; background: var(--oro); }
+.movil-mini {
+  position: absolute; right: 4%; bottom: 4%; width: min(42%, 12rem); aspect-ratio: 9 / 19;
+  border-radius: 1.6rem; background: #0f1512; border: 2px solid #3a463f; display: grid; place-items: center;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); transform: rotate(8deg); animation: acerca 7s ease-in-out infinite;
+}
+.sobre-mini { width: 72%; aspect-ratio: 1.4; background: #F7F4EE; border-radius: 4px; position: relative; box-shadow: 0 0 40px color-mix(in srgb, var(--oro) 40%, transparent); }
+.sobre-mini::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent 49.5%, #e2dccf 50%) left / 50% 100% no-repeat, linear-gradient(to bottom left, transparent 49.5%, #e2dccf 50%) right / 50% 100% no-repeat; clip-path: polygon(0 0, 100% 0, 50% 58%); background-color: #efebe2; }
+.sobre-mini::after { content: ""; position: absolute; left: 50%; top: 52%; width: 18%; aspect-ratio: 1; border-radius: 50%; background: var(--lacre); transform: translate(-50%, -50%); }
+.ondas-nfc { position: absolute; left: 52%; top: 42%; width: 5rem; height: 5rem; }
+.ondas-nfc i { position: absolute; inset: 0; border: 2px solid var(--oro); border-radius: 50%; opacity: 0; animation: onda 2.4s ease-out infinite; }
+.ondas-nfc i:nth-child(2) { animation-delay: .8s; } .ondas-nfc i:nth-child(3) { animation-delay: 1.6s; }
+@keyframes onda { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes flota { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-4deg) translateY(-10px); } }
+@keyframes acerca { 0%, 100% { transform: rotate(8deg) translate(0, 0); } 50% { transform: rotate(5deg) translate(-14px, -18px); } }
+@media (max-width: 52rem) {
+  .portada { grid-template-columns: 1fr; min-height: 0; }
+  .portada-objeto { height: 24rem; }
+}
+
+/* ---------------------------------------------------------------- bloques */
+.bloque { max-width: var(--ancho); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) 1.5rem; }
+.bloque h2 { font: 600 var(--t-4)/1.1 var(--display); }
+.bloque-dos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+@media (max-width: 52rem) { .bloque-dos { grid-template-columns: 1fr; } }
+.bloque-noche { background: var(--noche); color: var(--marfil); }
+.bloque-noche .entrada { color: color-mix(in srgb, var(--marfil) 90%, transparent); }
+.sub { font: 600 var(--t-3)/1.15 var(--display); margin-top: 4rem; }
+
+/* pasos: es una secuencia de verdad, por eso van numerados */
+.pasos { list-style: none; padding: 0; margin: 2.25rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+@media (max-width: 52rem) { .pasos { grid-template-columns: 1fr; } }
+.paso-num { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1.5px solid var(--oro-osc); font: 600 var(--t-2)/1 var(--display); color: var(--oro-osc); margin-bottom: 1rem; }
+.pasos h3 { font: 600 var(--t-2)/1.25 var(--display); margin-bottom: .4rem; }
+.pasos p { color: var(--tinta-2); }
+
+.lista { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.lista li { padding-left: 1.6rem; position: relative; }
+.lista li::before { content: ""; position: absolute; left: 0; top: .6em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--oro); }
+.lista-clara li { color: color-mix(in srgb, var(--marfil) 92%, transparent); }
+.nota { margin-top: 1.6rem; color: var(--oro); font-weight: 600; }
+
+/* formatos de tarjeta, a escala entre ellos */
+.formatos { display: flex; align-items: flex-end; justify-content: center; gap: clamp(1rem, 4vw, 2.5rem); padding-top: 1rem; }
+.formatos figure { margin: 0; display: grid; justify-items: center; gap: .8rem; text-align: center; color: var(--tinta-2); font-weight: 600; }
+.formatos small { font-weight: 400; }
+.formato { display: block; border-radius: .5rem; background: linear-gradient(160deg, #fffdf8, var(--marfil) 60%, #e5ded1); box-shadow: 0 20px 40px -22px rgba(36, 48, 42, .6), inset 0 0 0 .35rem var(--papel), inset 0 0 0 calc(.35rem + 1.5px) var(--oro); }
+.f-a6 { width: calc(105px * 1.25); height: calc(148px * 1.25); }
+.f-cuadrada { width: calc(120px * 1.25); height: calc(120px * 1.25); }
+.f-tarjeta { width: calc(85px * 1.25); height: calc(55px * 1.25); }
+@media (max-width: 30rem) { .f-a6 { width: 84px; height: 118px; } .f-cuadrada { width: 96px; height: 96px; } .f-tarjeta { width: 68px; height: 44px; } }
+
+/* móvil con la invitación de ejemplo de verdad dentro */
+.movil { display: grid; justify-items: center; gap: 1rem; }
+.movil-pantalla {
+  width: min(100%, 360px); aspect-ratio: 9 / 19; border-radius: 2.6rem; padding: .7rem; background: #0b100d;
+  box-shadow: 0 0 0 2px #3a463f, 0 50px 90px -30px rgba(0, 0, 0, .8);
+}
+.movil-pantalla iframe { width: 100%; height: 100%; border: 0; border-radius: 2rem; background: var(--noche); }
+.enlace-claro { color: var(--oro); font-weight: 600; text-underline-offset: .25em; }
+
+/* packs */
+.packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; align-items: stretch; }
+@media (max-width: 60rem) { .packs { grid-template-columns: 1fr; } }
+.pack { position: relative; background: var(--papel); border-radius: .9rem; padding: 2rem 1.6rem; box-shadow: 0 1px 0 var(--linea), 0 24px 48px -36px rgba(36, 48, 42, .5); }
+.pack-destacado { background: var(--noche); color: var(--marfil); box-shadow: 0 30px 60px -30px rgba(27, 38, 32, .8); }
+.sello { position: absolute; top: -.85rem; left: 1.6rem; background: var(--oro); color: #1d1a12; font-weight: 600; font-size: var(--t-0); padding: .2rem .9rem; border-radius: 999px; }
+.pack h3 { font: 600 var(--t-3)/1.1 var(--display); }
+.precio { font: 600 clamp(2.6rem, 6vw, 3.2rem)/1 var(--display); margin-top: .9rem; }
+.precio-det { margin-top: .5rem; font-size: var(--t-0); color: var(--tinta-2); }
+.pack-destacado .precio-det { color: color-mix(in srgb, var(--marfil) 82%, transparent); }
+.pack ul { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: .75rem; font-size: var(--t-0); line-height: 1.5; }
+.pack li { padding-left: 1.4rem; position: relative; }
+.pack li::before { content: ""; position: absolute; left: 0; top: .55em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--oro); }
+
+.tabla-caja { overflow-x: auto; margin-top: 1.25rem; background: var(--papel); border-radius: .9rem; box-shadow: 0 1px 0 var(--linea); }
+.tabla { width: 100%; border-collapse: collapse; min-width: 30rem; }
+.tabla th, .tabla td { padding: .9rem 1.1rem; text-align: left; border-bottom: 1px solid var(--linea); }
+.tabla th { font: 600 var(--t-1)/1.2 var(--display); }
+.tabla td:not(:first-child), .tabla th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla tr:last-child td { border-bottom: 0; color: var(--tinta-2); }
+
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; margin-top: 1rem; }
+@media (max-width: 52rem) { .extras { grid-template-columns: 1fr; } }
+.extras dl { margin: 0; }
+.extras dl div { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 1rem 0; border-bottom: 1px dashed var(--linea); }
+.extras dt { font-weight: 600; }
+.extras dd { margin: 0; grid-column: 1; color: var(--tinta-2); font-size: var(--t-0); }
+.extras .ex-precio { grid-column: 2; grid-row: 1 / span 2; color: var(--tinta); font: 600 var(--t-1)/1.3 var(--display); text-align: right; white-space: nowrap; }
+
+/* preguntas */
+.faq { margin-top: 1.25rem; }
+.faq details { border-top: 1px solid var(--linea); }
+.faq details:last-child { border-bottom: 1px solid var(--linea); }
+.faq summary { list-style: none; cursor: pointer; padding: 1.05rem 2.2rem 1.05rem 0; position: relative; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: .2rem; top: .7rem; font-size: 1.6rem; color: var(--oro-osc); transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { padding-bottom: 1.1rem; color: var(--tinta-2); }
+
+.contacto .bloque { text-align: center; }
+.contacto .entrada { margin-inline: auto; }
+.contacto .botones { justify-content: center; }
+.pie { background: var(--noche); color: color-mix(in srgb, var(--marfil) 80%, transparent); text-align: center; padding: 2.5rem 1.5rem calc(2.5rem + env(safe-area-inset-bottom)); border-top: 1px solid #2e3b33; font-size: var(--t-0); }
+.pie .marca { display: block; margin-bottom: .6rem; }
