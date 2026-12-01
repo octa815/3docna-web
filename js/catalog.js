@@ -42,6 +42,14 @@ const ICONS = {
     '<text x="80" y="140" text-anchor="middle" fill="var(--neon)" font-size="9" font-family="monospace" letter-spacing="2" opacity="0.75">TU NOMBRE</text>'
 };
 const BADGES = ["purple", "red", "green"];
+// «Nuevo» se quita solo: dura NUEVO_DIAS desde «nuevoDesde» (AAAA-MM-DD) en productos.json
+const NUEVO_DIAS = 30;
+const badgeDe = (p) => {
+  if (!p.badge) return "";
+  if (!p.nuevoDesde) return p.badge;
+  const dias = (Date.now() - new Date(`${p.nuevoDesde}T00:00:00`).getTime()) / 864e5;
+  return dias >= 0 && dias < NUEVO_DIAS ? p.badge : "";
+};
 
 // Género de la unidad: "un par", "un llavero"… o "una pieza" ("varFemenino": true en el JSON)
 const art = (p) => (p.varFemenino ? { un: "una", ninguno: (u) => `Ninguna ${u} elegida` } : { un: "un", ninguno: (u) => `Ningún ${u} elegido` });
@@ -98,7 +106,7 @@ function card(p, n = 99) {
       </details>
       <p class="vars-sum" id="sum-${esc(p.id)}" aria-live="polite">${art(p).ninguno(u1)}</p>` : "";
   return `<article class="card${p.wide ? " is-wide" : ""}${vars && !page ? " has-vars" : ""}${page ? " has-page" : ""}" data-category="${esc(p.categoria)}" id="p-${esc(p.id)}">
-    <div class="card-media"><div class="slides">${slides}</div>${imgs.length ? "" : '<span class="grid-lines" aria-hidden="true"></span>'}${p.badge ? `<span class="badge${BADGES.includes(p.badgeColor) ? ` is-${p.badgeColor}` : ""}">${esc(p.badge)}</span>` : ""}${nav}</div>
+    <div class="card-media"><div class="slides">${slides}</div>${imgs.length ? "" : '<span class="grid-lines" aria-hidden="true"></span>'}${badgeDe(p) ? `<span class="badge${BADGES.includes(p.badgeColor) ? ` is-${p.badgeColor}` : ""}">${esc(badgeDe(p))}</span>` : ""}${nav}</div>
     <div class="card-body">
       <p class="card-cat">${esc(p.catLabel || "")}</p>
       <h3 class="card-name">${page ? `<a class="card-name-link" href="${esc(page)}">${esc(p.nombre)}</a>` : esc(p.nombre)}</h3>

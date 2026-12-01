@@ -276,6 +276,10 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 .hero-actions .btn { flex: 0 1 auto; }
 .hero-stats { display: flex; flex-wrap: wrap; gap: 14px 34px; padding-top: 22px; border-top: 1px solid var(--line); }
 .hero-stats b { display: block; font-family: var(--display); font-size: 1.9rem; line-height: 1; }
+/* La respuesta en 24 h es lo que más pesa; Elda y «2 personas» acompañan */
+.hero-stats { align-items: end; }
+.hero-stats div:first-child b { font-size: 3.2rem; color: var(--pink); }
+.hero-stats div:not(:first-child) b { font-size: 1.45rem; }
 .hero-stats span { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
 .hero-art { margin: 0; display: grid; justify-items: center; gap: 18px; }
 .hero-art img { width: min(100%, 340px); filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.35)); }
