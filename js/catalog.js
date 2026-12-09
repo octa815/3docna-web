@@ -58,6 +58,12 @@ const esc = (s) => { const d = document.createElement("div"); d.textContent = St
 
 // Cómo se cuentan las variantes: pares (pendientes) por defecto, o lo que diga "varUnidad"
 const unidades = (p) => (Array.isArray(p.varUnidad) && p.varUnidad.length === 2 ? p.varUnidad : ["par", "pares"]);
+// Textos del selector: "Elegir diseños" (pendientes) o "Elegir piezas" (varFemenino), o lo que diga "varTextos"
+const vtx = (p) => {
+  const v = p.varTextos || {};
+  const cuenta = Array.isArray(v.cuenta) && v.cuenta.length === 2 ? v.cuenta : p.varFemenino ? ["pieza", "piezas"] : ["diseño", "diseños"];
+  return { elegir: v.elegir || (p.varFemenino ? "Elegir piezas" : "Elegir diseños"), leyenda: v.leyenda, cuenta };
+};
 
 function card(p, n = 99) {
   const imgs = (Array.isArray(p.imgs) ? p.imgs : []).filter(Boolean);
@@ -88,11 +94,11 @@ function card(p, n = 99) {
       <details class="vars-drop">
         <summary>
           <span class="vd-thumbs" aria-hidden="true">${thumbs}</span>
-          <span class="vd-label">${p.varFemenino ? "Elegir piezas" : "Elegir diseños"}<small data-vd-info>${vars.length} ${p.varFemenino ? "piezas" : "diseños"}</small></span>
+          <span class="vd-label">${esc(vtx(p).elegir)}<small data-vd-info>${vars.length} ${esc(vtx(p).cuenta[1])}</small></span>
           <span class="vd-chev" aria-hidden="true"></span>
         </summary>
       <fieldset class="vars">
-        <legend>${p.varFemenino ? "Elige piezas y cuántas de cada una" : `Elige diseños y cuántos ${u2} de cada uno`}</legend>
+        <legend>${vtx(p).leyenda ? esc(vtx(p).leyenda) : p.varFemenino ? "Elige piezas y cuántas de cada una" : `Elige diseños y cuántos ${u2} de cada uno`}</legend>
         <ul class="vars-list">${vars.map((v, k) => `
           <li class="var">
             ${v.img ? `<img src="/${esc(v.img.replace(/^\//, ""))}" width="56" height="56" alt="" loading="lazy" decoding="async">` : ""}
@@ -162,7 +168,7 @@ function wireCard(el, p) {
       const [u1, u2] = unidades(p);
       sum.textContent = n ? `${n} ${n === 1 ? u1 : u2} · ${euros(total)}` : art(p).ninguno(u1);
       const picked = qty.filter((q) => q > 0).length;
-      info.textContent = picked ? `${picked} de ${qty.length} ${p.varFemenino ? "elegidas" : "elegidos"}` : `${qty.length} ${p.varFemenino ? "piezas" : "diseños"}`;
+      info.textContent = picked ? `${picked} de ${qty.length} ${p.varFemenino ? "elegidas" : "elegidos"}` : `${qty.length} ${vtx(p).cuenta[1]}`;
       drop.classList.toggle("has-picks", picked > 0);
     };
     $(".vars", el).addEventListener("click", (e) => {

@@ -94,6 +94,72 @@
       ]
     },
     {
+      "id": "pendientes-navidad-3d",
+      "nombre": "Pendientes navideños 3D",
+      "categoria": "pendientes",
+      "catLabel": "Navidad · Pendientes · 7 diseños",
+      "precio": 4.0,
+      "unidad": "/ par",
+      "desc": "Estrella, bola, árbol, bastón, gnomo y copo, con volumen: facetas, cúpulas y lazos en relieve, no placas planas. Hasta cuatro colores por pendiente y entre 0,9 y 2,1 g cada uno.",
+      "badge": "Nuevo",
+      "nuevoDesde": "2026-12-09",
+      "badgeColor": "red",
+      "destacado": true,
+      "varLabel": "Pendientes Navidad 3D",
+      "imgs": [
+        "img/productos/navidad/pendientes3d-portada.webp",
+        "img/productos/navidad/pendientes3d-todos.webp"
+      ],
+      "alts": [
+        "Pendientes navideños 3D: par de árboles con bolas y estrella",
+        "Los 6 diseños de pendientes navideños 3D"
+      ],
+      "variantes": [
+        {
+          "id": "estrella",
+          "nombre": "Estrella",
+          "medidas": "29,5 × 29,9 mm",
+          "img": "img/productos/navidad/p3d-estrella.webp"
+        },
+        {
+          "id": "bola",
+          "nombre": "Bola",
+          "medidas": "25,5 × 34,4 mm",
+          "img": "img/productos/navidad/p3d-bola.webp"
+        },
+        {
+          "id": "arbol",
+          "nombre": "Árbol",
+          "medidas": "28,0 × 37,6 mm",
+          "img": "img/productos/navidad/p3d-arbol.webp"
+        },
+        {
+          "id": "baston",
+          "nombre": "Bastón con lazo",
+          "medidas": "23,8 × 40,2 mm",
+          "img": "img/productos/navidad/p3d-baston.webp"
+        },
+        {
+          "id": "gnomo",
+          "nombre": "Gnomo, gorro verde",
+          "medidas": "23,6 × 43,4 mm",
+          "img": "img/productos/navidad/p3d-gnomo.webp"
+        },
+        {
+          "id": "gnomo-azul",
+          "nombre": "Gnomo, gorro azul",
+          "medidas": "23,6 × 43,4 mm",
+          "img": "img/productos/navidad/p3d-gnomo-azul.webp"
+        },
+        {
+          "id": "copo",
+          "nombre": "Copo",
+          "medidas": "28,1 × 35,3 mm",
+          "img": "img/productos/navidad/p3d-copo.webp"
+        }
+      ]
+    },
+    {
       "id": "copo-nombre",
       "nombre": "Copo de nieve con tu nombre",
       "categoria": "navidad",
@@ -117,15 +183,70 @@
       ]
     },
     {
+      "id": "bola-foto",
+      "nombre": "Bola de Navidad con tu foto",
+      "categoria": "navidad",
+      "catLabel": "Navidad · Adorno con foto",
+      "precio": 5.0,
+      "unidad": "/ bola",
+      "desc": "Tu foto en litofanía. A contraluz aparece la imagen en relieve. 1 bola, 5 €; 2 bolas, 9 €; 3 bolas, 12 €. Para más, combina los packs. Nos mandas la foto por WhatsApp y te enseñamos cómo queda antes de imprimirla.",
+      "badge": "Nuevo",
+      "nuevoDesde": "2026-12-09",
+      "badgeColor": "red",
+      "destacado": true,
+      "imgs": [
+        "img/productos/navidad/bola-foto.webp"
+      ],
+      "alts": [
+        "Render de la litofanía de una bola a contraluz, con la foto de un perro"
+      ],
+      "varLabel": "Bola con foto",
+      "varUnidad": [
+        "pack",
+        "packs"
+      ],
+      "varTextos": {
+        "elegir": "Elegir packs",
+        "leyenda": "Elige cuántos packs de cada tipo",
+        "cuenta": [
+          "pack",
+          "packs"
+        ]
+      },
+      "variantes": [
+        {
+          "id": "1",
+          "nombre": "1 bola",
+          "precio": 5.0
+        },
+        {
+          "id": "2",
+          "nombre": "Pack de 2 bolas",
+          "precio": 9.0
+        },
+        {
+          "id": "3",
+          "nombre": "Pack de 3 bolas",
+          "precio": 12.0
+        }
+      ]
+    },
+    {
       "id": "bola-nombre",
       "nombre": "Bola de árbol con nombre",
       "categoria": "navidad",
       "catLabel": "Navidad · Adorno personalizado",
-      "precio": 7.0,
-      "desc": "Bola plana de 7 cm con el nombre y el año en relieve de otro color. Para el árbol, para regalar o para la primera Navidad de un bebé (le añadimos «Mi primera Navidad»). Escríbenos el nombre en el pedido.",
+      "precio": 4.0,
+      "desc": "Adorno de 7,6 cm con lazo para colgar. Tu nombre va en relieve, con un copo, un abeto y tres estrellas, y por detrás se lee igual. Eliges el color del nombre. Escríbenos el nombre en el pedido.",
       "destacado": true,
-      "icono": "bola",
-      "imgs": []
+      "imgs": [
+        "img/productos/navidad/bola-nombre-3d.webp",
+        "img/productos/navidad/bola-nombre-frente.webp"
+      ],
+      "alts": [
+        "Bola de árbol con el nombre Alberto en azul, vista en perspectiva",
+        "Bola de árbol con el nombre Alberto en magenta, vista de frente"
+      ]
     },
     {
       "id": "llavero-nfc",
@@ -470,12 +591,46 @@
       "nombre": "Cuadro litofanía con tu foto",
       "categoria": "personalizado",
       "catLabel": "Personalizado · Regalo de Navidad",
-      "precio": 24.0,
-      "desc": "Tu foto convertida en relieve dentro de un marco: a contraluz aparece la imagen completa. Nos mandas la foto por WhatsApp y te enseñamos cómo queda antes de imprimirla.",
+      "precio": 20.0,
+      "desc": "Tu foto convertida en relieve dentro de un marco. A contraluz aparece la imagen completa. En blanco y negro o a color. Nos mandas la foto por WhatsApp y te enseñamos cómo queda antes de imprimirla.",
       "badge": "Regalo",
       "destacado": true,
-      "icono": "litofania",
-      "imgs": []
+      "imgs": [
+        "img/productos/personalizado/litofania-cuadros.webp",
+        "img/productos/personalizado/litofania-bn.webp",
+        "img/productos/personalizado/litofania-color.webp"
+      ],
+      "precioTexto": "desde 20,00 €",
+      "alts": [
+        "Cuadros de litofanía a contraluz con la foto de dos gatos, en blanco y negro y a color (simulación)",
+        "Cuadro de litofanía en blanco y negro a contraluz (simulación)",
+        "Cuadro de litofanía a color a contraluz (simulación)"
+      ],
+      "varLabel": "Cuadro litofanía",
+      "varUnidad": [
+        "cuadro",
+        "cuadros"
+      ],
+      "varTextos": {
+        "elegir": "Elegir acabado",
+        "leyenda": "Elige acabado y cuántos cuadros",
+        "cuenta": [
+          "acabado",
+          "acabados"
+        ]
+      },
+      "variantes": [
+        {
+          "id": "bn",
+          "nombre": "Blanco y negro",
+          "precio": 20.0
+        },
+        {
+          "id": "color",
+          "nombre": "A color",
+          "precio": 25.0
+        }
+      ]
     }
   ]
 }

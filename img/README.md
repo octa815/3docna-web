@@ -38,9 +38,11 @@ Copia un bloque entero de `"productos"` y cámbialo. Campos:
 | `icono` | no | Dibujo de relleno mientras no hay foto (ver lista abajo) |
 | `imgs` | sí | Array de rutas. Vacío `[]` si aún no hay fotos |
 | `alts` | no | Texto alternativo de cada foto, en el mismo orden que `imgs` |
-| `variantes` | no | Diseños a elegir dentro de la tarjeta (pendientes): `{"id", "nombre", "medidas", "img"}`. Cada uno se pide por separado con su cantidad, al `precio` de la tarjeta |
+| `variantes` | no | Diseños a elegir dentro de la tarjeta (pendientes): `{"id", "nombre", "medidas", "img"}`. Cada uno se pide por separado con su cantidad, al `precio` de la tarjeta. Con `"precio"` dentro, esa variante tiene su propio precio (packs, acabados) |
 | `varUnidad` | no | Cómo se cuentan las variantes, en singular y plural: `["llavero", "llaveros"]`. Sin poner, son pares (pendientes) |
 | `varLabel` | no | Cómo se llama en la cesta: `"Pendientes Clásicos"` → "Pendientes Clásicos: Calavera" |
+| `varTextos` | no | Textos del selector cuando no son diseños: `{"elegir": "Elegir packs", "leyenda": "Elige cuántos packs de cada tipo", "cuenta": ["pack", "packs"]}` |
+| `nuevoDesde` | no | Con `"badge": "Nuevo"`: fecha en que se sube (`"AAAA-MM-DD"`). La etiqueta se quita sola a los 30 días |
 
 **Iconos disponibles:** `litofania`, `copo`, `bola`, `bombo`, `marcasitio` y `generico`.
 

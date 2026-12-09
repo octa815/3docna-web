@@ -59,9 +59,9 @@ test.describe("Catálogo y cesta", () => {
     await page.locator(".cart-toggle").click();
     const drawer = page.locator("#drawer");
     await expect(drawer).toBeVisible();
-    await expect(drawer.locator("#drawerTotal")).toHaveText("14,00 €");
+    await expect(drawer.locator("#drawerTotal")).toHaveText("8,00 €");
     await drawer.getByRole("button", { name: "Quitar una unidad" }).click();
-    await expect(drawer.locator("#drawerTotal")).toHaveText("7,00 €");
+    await expect(drawer.locator("#drawerTotal")).toHaveText("4,00 €");
     await page.reload();
     await expect(page.locator(".cart-count")).toHaveText("1");
   });
