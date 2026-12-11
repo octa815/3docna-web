@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi carta de Navidad</title>
+<meta name="claude:search" content="Carta de Navidad en tono de humor con un ranking de seis regalos moteros, del Top 1 al Top 6, con foto de cada producto y enlace a la tienda. Portada roja con nieve animada, regalos que caen y rebotan, confeti al pinchar y etiquetas numeradas. Lista de deseos, wishlist navideña para Papá Noel y los Reyes Magos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: carta a Papá Noel con guasa motera, festiva y con mucho movimiento
+   IDEA un pliego de papel de regalo con etiquetas colgantes, como un ranking de los 40 principales
+   PICTURE pila de seis regalos que caen y rebotan bajo la nieve; cada etiqueta lleva la foto real del producto
+   COLOUR rojo navidad dominante, verde abeto de apoyo, oro como acento, papel blanco en las etiquetas
+   TYPE Luckiest Guy para titulares y números, Nunito para el texto
+   LAYOUT portada roja: título y medidor arriba, pila a lo ancho; etiquetas foto+texto en dos columnas (una en móvil); banda verde de normas */
+:root{color-scheme:light dark;--red:light-dark(#b3122e,#7d0d22);--red2:light-dark(#8e0c23,#5a0918);--pine:light-dark(#0f4d36,#0b3a29);--gold:#f2c14e;--paper:light-dark(#ffffff,#1d1416);--card:light-dark(#ffffff,#261a1d);--ink:light-dark(#1d1416,#f6ecec);--soft:light-dark(#6b5257,#c9b4b8);--line:light-dark(#ecdcdc,#3a2a2d);--photo:light-dark(#f4f1f1,#ece8e8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+.hero{position:relative;background:var(--red);color:#fff;background-image:repeating-linear-gradient(135deg,transparent 0 38px,rgba(255,255,255,.06) 38px 46px);padding-bottom:0;overflow:hidden}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero h1{font-size:clamp(40px,7vw,76px);text-wrap:balance;max-width:14ch}
+.hero h1 span{display:inline-block;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.hero p{max-width:60ch;margin:14px 0 0;font-size:18px;color:#ffe9ec}
+.top{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+.meter{background:var(--red2);border-radius:14px;padding:14px 18px;width:min(100%,320px)}
+.meter b{display:flex;justify-content:space-between;font-size:15px}
+.bar{height:14px;background:rgba(255,255,255,.18);border-radius:8px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:8px;background:repeating-linear-gradient(-45deg,var(--gold) 0 10px,#ffd877 10px 20px);background-size:28px 28px;animation:stripes 1s linear infinite;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+.meter small{display:block;margin-top:6px;font-size:13px;color:#ffd6dc}
+.fig{position:relative;height:clamp(220px,30vw,320px);margin-top:28px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.box{animation:drop .9s cubic-bezier(.3,1.5,.55,1) both;transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
+@media(hover:hover){.box:hover{animation:hop .5s ease}}
+.list h2,.how h2{font-size:clamp(32px,4.5vw,48px)}
+.lead{color:var(--soft);margin:8px 0 28px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tag{position:relative;display:grid;grid-template-columns:minmax(0,1fr);border:2px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;animation:rise .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.tag:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 14px 30px rgba(0,0,0,.14)}}
+.tag.first{grid-column:1/-1;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:0;padding:4px;background:conic-gradient(from var(--a),var(--gold),#e08b2a,var(--red),var(--gold));animation:rise .7s both,spin 5s linear infinite}
+.tag.first>.txt{background:var(--card)}
+.tag.first .pic{border-radius:16px 0 0 16px}
+.tag.first .txt{border-radius:0 16px 16px 0}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.pic{position:relative;aspect-ratio:4/3;background:var(--photo);overflow:hidden;display:grid;place-items:center}
+.first .pic{aspect-ratio:auto;min-height:340px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;padding:12px;object-fit:contain;transition:transform .5s;mix-blend-mode:multiply}
+.first .pic img{padding:0;object-fit:cover;object-position:50% 30%}
+@media(hover:hover){.tag:hover .pic img{transform:scale(1.07)}}
+.pic svg{width:70%;height:80%}
+.num{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--pine);color:#fff;font-size:36px;box-shadow:0 4px 0 rgba(0,0,0,.2);transform-origin:50% -20px;animation:swing 3.2s ease-in-out infinite;z-index:2}
+.first .num{background:var(--gold);color:#5a3b00;width:88px;height:88px;font-size:46px}
+.num span{position:absolute;bottom:-9px;font:800 12px Nunito,sans-serif;background:#fff;color:#1d1416;border:2px solid #ecdcdc;border-radius:20px;padding:1px 8px;white-space:nowrap}
+.txt{padding:20px 22px 22px}
+.tag h3{font-size:clamp(23px,2.5vw,30px)}
+.first h3{font-size:clamp(28px,3.4vw,40px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:13px;font-weight:800;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--pine) 14%,transparent);color:light-dark(#0f4d36,#9fe0c3)}
+.chip.hot{background:color-mix(in srgb,var(--red) 16%,transparent);color:light-dark(#8e0c23,#ffb3c0)}
+.txt p{margin:6px 0}
+.why{color:var(--soft);font-size:16px}
+.note{font-size:14px;border-left:3px solid var(--gold);padding:4px 0 4px 10px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:10px 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;transition:transform .15s,background .2s}
+@media(hover:hover){.btn:hover{background:var(--red2);transform:scale(1.04)}}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.price{white-space:nowrap}
+.shake{animation:shake 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.waves{transform-origin:100px 75px;animation:waves 1.4s ease-out infinite}
+.needle{animation:needle 2.6s ease-in-out infinite;transform-origin:100px 92px}
+.jump{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:20px;background:color-mix(in srgb,var(--pine) 12%,transparent);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.jump a b{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;color:light-dark(#0f4d36,#9fe0c3)}
+.jump a:first-child{background:var(--gold);color:#5a3b00}
+.jump a:first-child b{color:#5a3b00}
+.tag{scroll-margin-top:72px}
+.how{background:var(--pine);color:#fff}
+.how .lead{color:#cfe9dd}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
+.rules li{background:rgba(255,255,255,.08);border-radius:16px;padding:20px;transition:transform .2s,background .2s}
+@media(hover:hover){.rules li:hover{transform:rotate(-1deg) scale(1.02);background:rgba(255,255,255,.13)}}
+.rules b{display:block;font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;font-size:22px;color:var(--gold);margin-bottom:4px}
+footer{background:var(--red2);color:#ffd6dc;text-align:center;font-size:15px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@keyframes pop{from{transform:translateY(30px) scale(.6);opacity:0}}
+@keyframes drop{0%{transform:translateY(-130%);opacity:0}40%{opacity:1}}
+@keyframes hop{30%{transform:translateY(-14px) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@keyframes spin{to{--a:360deg}}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes stripes{to{background-position:28px 0}}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-7deg)}78%{transform:rotate(7deg)}82%{transform:rotate(-5deg)}86%{transform:rotate(4deg)}}
+@keyframes waves{0%{opacity:0;transform:scale(.8)}30%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
+@keyframes needle{0%,100%{transform:rotate(-50deg)}50%{transform:rotate(40deg)}}
+@media(max-width:860px){.grid,.rules{grid-template-columns:minmax(0,1fr)}.tag.first{grid-template-columns:minmax(0,1fr)}.tag.first .pic{border-radius:16px 16px 0 0;min-height:0;aspect-ratio:4/3}.tag.first .txt{border-radius:0 0 16px 16px}}
+@media(max-width:600px){
+body{font-size:16px}
+.hero h1{font-size:clamp(34px,10vw,44px)}
+.hero p{font-size:16px;margin-top:10px}
+.top{gap:16px}
+.meter{width:100%;padding:12px 14px}
+.fig{height:190px;margin-top:18px}
+.list h2,.how h2{font-size:32px}
+.lead{margin-bottom:18px}
+.grid{gap:16px}
+.pic{aspect-ratio:16/10}
+.tag.first .pic{aspect-ratio:1/1}
+.num{width:56px;height:56px;font-size:30px;top:10px;left:10px}
+.first .num{width:68px;height:68px;font-size:38px}
+.txt{padding:16px 16px 18px}
+.tag h3{font-size:24px}
+.first h3{font-size:28px}
+.txt p{margin:4px 0}
+.why{font-size:15px}
+.btn{display:flex;justify-content:center;width:100%;min-height:50px;font-size:17px}
+.rules{gap:12px}
+.rules li{padding:16px}
+.rules b{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="title">Querido Papá Noel (y Reyes, por si acaso)</h1>
+        <p>Este año he sido bueno. Bastante bueno. Vale, razonablemente bueno. Para ahorrarte trabajo te dejo una selección oficial de regalos, ordenada por prioridad y con enlace directo, que sé que los renos no tienen buena cobertura.</p>
+      </div>
+      <div class="meter" aria-label="Nivel de buen comportamiento: 87 por ciento">
+        <b><span>Nivel de buen comportamiento</span><span id="pct">0 %</span></b>
+        <div class="bar"><i id="good"></i></div>
+        <small>El 13 % restante fue culpa del tráfico.</small>
+      </div>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="pile"></svg></div>
+  </div>
+</header>
+
+<main>
+  <nav class="jump" id="jump" aria-label="Ir a cada regalo"></nav>
+  <section class="band list">
+    <div class="wrap">
+      <h2>El ranking oficial</h2>
+      <p class="lead">No hace falta traerlo todo (aunque no me voy a quejar). Cuanto más arriba, más ilusión. Pincha en cada regalo y verás exactamente cuál es, que luego vienen los «pensé que te gustaría este otro».</p>
+      <div class="grid" id="gifts"></div>
+    </div>
+  </section>
+
+  <section class="band how">
+    <div class="wrap">
+      <h2>Instrucciones para el reparto</h2>
+      <p class="lead">Normas de obligado cumplimiento para Papá Noel, Reyes Magos, familia y amigos invisibles.</p>
+      <ul class="rules">
+        <li><b>Talla M</b>Si dudas, M. Si sigues dudando, M. No es una talla, es un estilo de vida.</li>
+        <li><b>Ticket regalo</b>No es desconfianza, es planificación. Se agradece, se guarda y nunca se usa (casi).</li>
+        <li><b>Prohibido</b>Calcetines sueltos, colonia «porque sí» y cualquier cosa que ponga «el mejor cuñado del mundo».</li>
+        <li><b>Coordinación</b>Avisad entre vosotros de quién regala qué. Dos compresores iguales es un drama, no un regalo.</li>
+        <li><b>Envoltorio</b>Opcional. Lo voy a romper en tres segundos igual.</li>
+        <li><b>Leche y galletas</b>Estarán en la mesa. Las de chocolate son mías, que conste.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">Firmado con ilusión el 11 de diciembre de 2026. Lista sujeta a ampliaciones de última hora.</footer>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const gifts=[
+  {r:1,t:"Camiseta PowerSkin 365",shop:"Powerwheelie",url:"https://powerwmoto.com/prendas-y-camisetas/38-88-camiseta-powerwheelie-powerskin-365.html#/2-tamano-m",price:"54,95 €",img:"img/camiseta.jpg",alt:"Camiseta térmica negra y roja Powerwheelie PowerSkin 365",chips:["Talla M","Térmica","Para la moto"],hot:"El número uno",
+   d:"Camiseta técnica térmica: abriga en invierno, refresca en verano y no huele aunque te pases el día encima de la moto. Básicamente, magia con elastano.",
+   why:"Además, con estos brazos cruzados uno parece que sabe lo que hace. Viene incluido (los brazos no)."},
+  {r:2,t:"Puños calefactables Oxford HotGrips Premium Touring",shop:"Amazon",url:"https://www.amazon.es/dp/B00FF6MQHY",price:"94,90 €",img:"img/punos.jpg?v=2",alt:"Caja de los puños calefactables Oxford HotGrips Premium Touring",chips:["Modelo OF691","5 niveles de calor","Para moto"],hot:"Medalla de plata",
+   d:"Calefacción en el manillar con cinco niveles. Las manos calentitas en enero y los guantes de invierno, por fin, jubilados.",
+   why:"Porque mis dedos en diciembre tienen la sensibilidad de un palito de merluza congelado."},
+  {r:3,t:"Kit antipinchazos FixThatWheel",shop:"Amazon",url:"https://www.amazon.es/dp/B0G83XKQMJ",img:"img/kit.jpg",alt:"Kit de reparación de pinchazos FixThatWheel abierto junto a su caja",chips:["CO₂","Tubeless","Cabe bajo el asiento"],hot:"Bronce",
+   d:"Herramientas, mechas y cartuchos de CO₂ en un estuche compacto. Para que un pinchazo sea una anécdota y no una llamada a la grúa.",
+   why:"Lo más parecido a un seguro de vida para la rueda trasera."},
+  {r:4,t:"Candado de disco con alarma REAPP",shop:"Amazon",url:"https://www.amazon.es/dp/B097PKT683",price:"25,99 €",img:"img/candado.jpg",alt:"Candado de disco amarillo REAPP con alarma, llaves y cable recordatorio naranja",chips:["110 dB","Pasador de 7 mm","Cable recordatorio"],
+   d:"Candado de disco amarillo chillón con sensor de movimiento: si alguien toca la moto, pita a 110 dB. Trae cable recordatorio de 1,5 m para no arrancar con él puesto.",
+   why:"Para que el que intente llevarse la moto se lleve también un buen susto (y un dolor de oídos). Yo llevaré los tapones del Top 6."},
+  {r:5,t:"Compresor ASMAX T10",shop:"Amazon",url:"https://www.amazon.es/dp/B0D67182M7",price:"52,24 €",img:"img/compresor.jpg",alt:"Compresor portátil ASMAX T10 con pantalla digital y sus boquillas",chips:["160 PSI","Pantalla digital","7500 mAh"],
+   d:"Inflador recargable con manómetro digital y apagado automático: le pones la presión, lo enchufas a la válvula y se para solo. Vale para la moto, el coche, la bici y hasta el balón.",
+   why:"Combo perfecto con el Top 3. Juntos son los Vengadores del pinchazo."},
+  {r:6,t:"Tapones Alpine MotoSafe Tour",shop:"Amazon",url:"https://www.amazon.es/dp/B0GMQ1TRKQ",img:"img/tapones.jpg",alt:"Tapón para los oídos Alpine MotoSafe Tour",chips:["Tour 2026","−17 dB"],
+   d:"Quitan el ruido del viento pero dejan oír el intercomunicador, el GPS y el motor. Reutilizables y con estuche.",
+   why:"Para llegar al final del Tour 2026 oyendo algo más que un pitido."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mystery=`<svg class="shake" viewBox="0 0 200 200" role="img" aria-label="Regalo envuelto con una interrogación"><ellipse cx="100" cy="188" rx="70" ry="8" fill="#000" opacity=".12"/><rect x="34" y="78" width="132" height="108" rx="6" fill="#b3122e"/><rect x="110" y="78" width="56" height="108" fill="#000" opacity=".14"/><rect x="26" y="62" width="148" height="26" rx="5" fill="#c81c3a"/><rect x="88" y="62" width="24" height="124" fill="#f2c14e"/><path d="M100 62C70 30 50 50 100 62ZM100 62C130 30 150 50 100 62Z" fill="#f2c14e"/><text x="100" y="150" text-anchor="middle" font-family="Luckiest Guy,Impact,sans-serif" font-size="64" fill="#fff">?</text></svg>`;
+const lock=`<svg viewBox="0 0 200 200" role="img" aria-label="Dibujo de un candado de disco amarillo con ondas de alarma"><ellipse cx="100" cy="188" rx="64" ry="8" fill="#000" opacity=".12"/><g class="waves" fill="none" stroke="#b3122e" stroke-width="5" stroke-linecap="round"><path d="M150 50a30 30 0 0 1 0 50"/><path d="M164 36a50 50 0 0 1 0 78"/><path d="M50 50a30 30 0 0 0 0 50"/><path d="M36 36a50 50 0 0 0 0 78"/></g><g class="shake"><rect x="66" y="56" width="68" height="120" rx="18" fill="#f2c400"/><rect x="104" y="56" width="30" height="120" rx="14" fill="#000" opacity=".14"/><rect x="66" y="96" width="68" height="34" fill="#1d1d22"/><circle cx="100" cy="150" r="9" fill="#1d1d22"/><rect x="97" y="144" width="6" height="12" rx="2" fill="#9aa0a6"/><path d="M80 56V40a20 20 0 0 1 40 0v16" fill="none" stroke="#1d1d22" stroke-width="10"/><text x="100" y="119" text-anchor="middle" font-family="Luckiest Guy,Impact,sans-serif" font-size="17" fill="#f2c400">110 dB</text></g><path d="M134 80c40 0 40 60 10 80" fill="none" stroke="#e8661c" stroke-width="5" stroke-dasharray="3 6" stroke-linecap="round"/></svg>`;
+const pump=`<svg viewBox="0 0 200 200" role="img" aria-label="Dibujo de un compresor portátil con manómetro"><ellipse cx="100" cy="188" rx="64" ry="8" fill="#000" opacity=".12"/><rect x="52" y="40" width="96" height="144" rx="22" fill="#1f2328"/><rect x="118" y="40" width="30" height="144" rx="14" fill="#000" opacity=".25"/><circle cx="100" cy="92" r="34" fill="#fff" stroke="#b3122e" stroke-width="6"/><path d="M76 104A26 26 0 1 1 124 104" fill="none" stroke="#e5d5d5" stroke-width="4"/><path d="M114 112A26 26 0 0 0 124 104" fill="none" stroke="#b3122e" stroke-width="4"/><line class="needle" x1="100" y1="92" x2="100" y2="66" stroke="#1d1416" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="92" r="5" fill="#1d1416"/><rect x="78" y="138" width="44" height="12" rx="6" fill="#f2c14e"/><path d="M148 70C186 70 186 120 166 150" fill="none" stroke="#1f2328" stroke-width="8" stroke-linecap="round"/><rect x="156" y="146" width="22" height="14" rx="4" fill="#9aa0a6"/></svg>`;
+document.getElementById("gifts").innerHTML=gifts.map((g,i)=>{
+  const chips=(g.hot?`<span class="chip hot">${esc(g.hot)}</span>`:"")+g.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+  const pic=g.img?`<img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="${i<3?"eager":"lazy"}">`:g.mystery?mystery:g.lock?lock:pump;
+  return `<article id="top-${g.r}" class="tag${g.r===1?" first":""}" style="animation-delay:${.15+i*.1}s">
+<div class="pic"><div class="num" style="animation-delay:${-i*.6}s">${g.r}<span>Top ${g.r}</span></div>${pic}</div>
+<div class="txt"><h3>${esc(g.t)}</h3><div class="chips">${chips}</div><p>${esc(g.d)}</p><p class="why">${esc(g.why)}</p>
+<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${g.mystery?"Descubrir el misterio":"Ver en "+esc(g.shop)}${g.price?` · <span class="price">${esc(g.price)}</span>`:""}</a></div></article>`;
+}).join("");
+
+const short=["Camiseta","Puños","Antipinchazos","Candado","Compresor","Tapones"];
+document.getElementById("jump").innerHTML=gifts.map(g=>`<a href="#top-${g.r}"><b>${g.r}</b>${esc(short[g.r-1])}</a>`).join("");
+const t=document.getElementById("title");
+t.innerHTML=t.textContent.split(" ").map((w,i)=>`<span style="animation-delay:${i*.08}s">${esc(w)}</span>`).join(" ");
+
+const s=document.getElementById("pile");
+const cols=[["#f2c14e","#0f4d36"],["#0f4d36","#f2c14e"],["#ffffff","#b3122e"],["#e08b2a","#ffffff"],["#2f7d5b","#ffffff"],["#f6ecec","#0f4d36"]];
+const order=[6,4,2,1,3,5];
+const drawPile=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const n=order.length,gap=Math.max(6,W*.012),bw=(Math.min(W,1100)-gap*(n-1))/n,x0=(W-(bw*n+gap*(n-1)))/2;
+  let out="";
+  order.forEach((r,i)=>{
+    const narrow=W<520,h=H*((narrow?.5:.42)+((narrow?.42:.46)*(7-r)/6)),w=bw*((narrow?.9:.78)+(narrow?.1:.22)*(7-r)/6),x=x0+i*(bw+gap)+(bw-w)/2,y=H-h;
+    const [c,rb]=cols[r-1],cx=x+w/2,lid=Math.min(22,h*.14),rr=Math.min(w*(W<520?.36:.26),h*.3),cy=y+lid+rr+10;
+    out+=`<g class="box" data-r="${r}" style="animation-delay:${.3+(6-r)*.12}s">
+<rect x="${x+6}" y="${y+10}" width="${w}" height="${h-10}" fill="#000" opacity=".18" rx="4"/>
+<rect x="${x}" y="${y+lid}" width="${w}" height="${h-lid}" fill="${c}" rx="4"/>
+<rect x="${x+w*.62}" y="${y+lid}" width="${w*.38}" height="${h-lid}" fill="#000" opacity=".12"/>
+<rect x="${x-4}" y="${y}" width="${w+8}" height="${lid}" fill="${c}" rx="3"/>
+<rect x="${x-4}" y="${y+lid-4}" width="${w+8}" height="4" fill="#000" opacity=".15"/>
+<rect x="${cx-w*.07}" y="${y}" width="${w*.14}" height="${h}" fill="${rb}"/>
+<path d="M${cx} ${y}C${cx-w*.32} ${y-lid*2.2} ${cx-w*.36} ${y+2} ${cx} ${y}ZM${cx} ${y}C${cx+w*.32} ${y-lid*2.2} ${cx+w*.36} ${y+2} ${cx} ${y}Z" fill="${rb}"/>
+<circle cx="${cx}" cy="${cy}" r="${rr}" fill="#fff" stroke="${rb}" stroke-width="3"/>
+<text x="${cx}" y="${cy}" dy=".36em" text-anchor="middle" font-family="Luckiest Guy,Impact,sans-serif" font-size="${rr*1.25}" fill="#1d1416">${r}</text></g>`;
+  });
+  s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=out;
+};
+let drawn=0;
+const roPile=new ResizeObserver(()=>{drawPile();if(drawn++)s.querySelectorAll(".box").forEach(b=>b.style.animation="none")});
+roPile.observe(s);
+s.addEventListener("click",e=>{const b=e.target.closest(".box");if(!b)return;const card=document.getElementById("top-"+b.dataset.r);card&&card.scrollIntoView({behavior:"smooth",block:"start"});});
+
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+setTimeout(()=>{document.getElementById("good").style.width="87%";const p=document.getElementById("pct");let v=0;const step=()=>{v=Math.min(87,v+2);p.textContent=v+" %";if(v<87)requestAnimationFrame(step)};calm?(p.textContent="87 %"):step()},400);
+
+const sn=document.getElementById("snow"),sx=sn.getContext("2d");
+let flakes=[],SW=0,SH=0;
+const sizeSnow=()=>{const d=devicePixelRatio||1;SW=sn.clientWidth;SH=sn.clientHeight;sn.width=SW*d;sn.height=SH*d;sx.setTransform(d,0,0,d,0,0);
+  flakes=Array.from({length:Math.round(SW*SH/9000)},()=>({x:Math.random()*SW,y:Math.random()*SH,r:1+Math.random()*3,v:.4+Math.random()*1.2,p:Math.random()*6}))};
+const roSnow=new ResizeObserver(sizeSnow);roSnow.observe(sn);
+const snow=()=>{sx.clearRect(0,0,SW,SH);sx.fillStyle="rgba(255,255,255,.85)";
+  for(const f of flakes){f.y+=f.v;f.p+=.02;f.x+=Math.sin(f.p)*.5;if(f.y>SH+4){f.y=-4;f.x=Math.random()*SW}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()}
+  requestAnimationFrame(snow)};
+if(!calm)snow();
+
+const fx=document.getElementById("fx"),cx2=fx.getContext("2d");let bits=[],running=false;
+const burst=(x,y)=>{const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;cx2.setTransform(d,0,0,d,0,0);
+  const pal=["#f2c14e","#b3122e","#0f4d36","#ffffff","#e08b2a"];
+  for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,sp=3+Math.random()*7;bits.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,c:pal[i%5],w:5+Math.random()*6,rot:Math.random()*6,life:70+Math.random()*30})}
+  if(!running){running=true;tick()}};
+const tick=()=>{cx2.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.life-->0);
+  for(const b of bits){b.vy+=.25;b.vx*=.98;b.x+=b.vx;b.y+=b.vy;b.rot+=.2;cx2.save();cx2.translate(b.x,b.y);cx2.rotate(b.rot);cx2.fillStyle=b.c;cx2.globalAlpha=Math.min(1,b.life/30);cx2.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);cx2.restore()}
+  if(bits.length)requestAnimationFrame(tick);else{running=false;cx2.clearRect(0,0,innerWidth,innerHeight)}};
+document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(b&&!calm){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}});
+}
+</script>
+</body>
+</html>

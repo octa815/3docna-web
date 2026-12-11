@@ -51,3 +51,9 @@
   for = "/invitaciones/prueba-*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Carta de Navidad personal: sin enlaces desde la web y fuera de los buscadores
+[[headers]]
+  for = "/carta-navidad-x7k2m9/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
