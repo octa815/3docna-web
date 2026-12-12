@@ -182,18 +182,18 @@ const gifts=[
   {r:1,t:"Camiseta PowerSkin 365",shop:"Powerwheelie",url:"https://powerwmoto.com/prendas-y-camisetas/38-88-camiseta-powerwheelie-powerskin-365.html#/2-tamano-m",price:"54,95 €",img:"img/camiseta.jpg",alt:"Camiseta térmica negra y roja Powerwheelie PowerSkin 365",chips:["Talla M","Térmica","Para la moto"],hot:"El número uno",
    d:"Camiseta técnica térmica: abriga en invierno, refresca en verano y no huele aunque te pases el día encima de la moto. Básicamente, magia con elastano.",
    why:"Además, con estos brazos cruzados uno parece que sabe lo que hace. Viene incluido (los brazos no)."},
-  {r:2,t:"Puños calefactables Oxford HotGrips Premium Touring",shop:"Amazon",url:"https://www.amazon.es/dp/B00FF6MQHY",price:"94,90 €",img:"img/punos.jpg?v=2",alt:"Caja de los puños calefactables Oxford HotGrips Premium Touring",chips:["Modelo OF691","5 niveles de calor","Para moto"],hot:"Medalla de plata",
-   d:"Calefacción en el manillar con cinco niveles. Las manos calentitas en enero y los guantes de invierno, por fin, jubilados.",
-   why:"Porque mis dedos en diciembre tienen la sensibilidad de un palito de merluza congelado."},
-  {r:3,t:"Kit antipinchazos FixThatWheel",shop:"Amazon",url:"https://www.amazon.es/dp/B0G83XKQMJ",price:"36,99 €",img:"img/kit.jpg",alt:"Kit de reparación de pinchazos FixThatWheel abierto junto a su caja",chips:["CO₂","Tubeless","Cabe bajo el asiento"],hot:"Bronce",
+  {r:2,t:"Kit antipinchazos FixThatWheel",shop:"Amazon",url:"https://www.amazon.es/dp/B0G83XKQMJ",price:"36,99 €",img:"img/kit.jpg",alt:"Kit de reparación de pinchazos FixThatWheel abierto junto a su caja",chips:["CO₂","Tubeless","Cabe bajo el asiento"],hot:"Medalla de plata",
    d:"Herramientas, mechas y cartuchos de CO₂ en un estuche compacto. Para que un pinchazo sea una anécdota y no una llamada a la grúa.",
    why:"Lo más parecido a un seguro de vida para la rueda trasera."},
+  {r:3,t:"Puños calefactables Oxford HotGrips Premium Touring",shop:"Amazon",url:"https://www.amazon.es/dp/B00FF6MQHY",price:"94,90 €",img:"img/punos.jpg?v=2",alt:"Caja de los puños calefactables Oxford HotGrips Premium Touring",chips:["Modelo OF691","5 niveles de calor","Para moto"],hot:"Bronce",
+   d:"Calefacción en el manillar con cinco niveles. Las manos calentitas en enero y los guantes de invierno, por fin, jubilados.",
+   why:"Porque mis dedos en diciembre tienen la sensibilidad de un palito de merluza congelado."},
   {r:4,t:"Candado de disco con alarma REAPP",shop:"Amazon",url:"https://www.amazon.es/dp/B097PKT683",price:"25,99 €",img:"img/candado.jpg",alt:"Candado de disco amarillo REAPP con alarma, llaves y cable recordatorio naranja",chips:["110 dB","Pasador de 7 mm","Cable recordatorio"],
    d:"Candado de disco amarillo chillón con sensor de movimiento: si alguien toca la moto, pita a 110 dB. Trae cable recordatorio de 1,5 m para no arrancar con él puesto.",
    why:"Para que el que intente llevarse la moto se lleve también un buen susto (y un dolor de oídos). Yo llevaré los tapones del Top 6."},
   {r:5,t:"Compresor ASMAX T10",shop:"Amazon",url:"https://www.amazon.es/dp/B0D67182M7",price:"52,24 €",img:"img/compresor.jpg",alt:"Compresor portátil ASMAX T10 con pantalla digital y sus boquillas",chips:["160 PSI","Pantalla digital","7500 mAh"],
    d:"Inflador recargable con manómetro digital y apagado automático: le pones la presión, lo enchufas a la válvula y se para solo. Vale para la moto, el coche, la bici y hasta el balón.",
-   why:"Combo perfecto con el Top 3. Juntos son los Vengadores del pinchazo."},
+   why:"Combo perfecto con el Top 2. Juntos son los Vengadores del pinchazo."},
   {r:6,t:"Tapones Alpine MotoSafe Tour",shop:"Amazon",url:"https://www.amazon.es/dp/B0GMQ1TRKQ",price:"14,95 €",img:"img/tapones.jpg",alt:"Tapón para los oídos Alpine MotoSafe Tour",chips:["Tour 2026","−17 dB"],
    d:"Quitan el ruido del viento pero dejan oír el intercomunicador, el GPS y el motor. Reutilizables y con estuche.",
    why:"Para llegar al final del Tour 2026 oyendo algo más que un pitido."}
@@ -211,7 +211,7 @@ document.getElementById("gifts").innerHTML=gifts.map((g,i)=>{
 <a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${g.mystery?"Descubrir el misterio":"Ver en "+esc(g.shop)}${g.price?` · <span class="price">${esc(g.price)}</span>`:""}</a></div></article>`;
 }).join("");
 
-const short=["Camiseta","Puños","Antipinchazos","Candado","Compresor","Tapones"];
+const short=["Camiseta","Antipinchazos","Puños","Candado","Compresor","Tapones"];
 document.getElementById("jump").innerHTML=gifts.map(g=>`<a href="#top-${g.r}"><b>${g.r}</b>${esc(short[g.r-1])}</a>`).join("");
 const t=document.getElementById("title");
 t.innerHTML=t.textContent.split(" ").map((w,i)=>`<span style="animation-delay:${i*.08}s">${esc(w)}</span>`).join(" ");
