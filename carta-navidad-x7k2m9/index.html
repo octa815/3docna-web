@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi carta de Navidad</title>
-<meta name="claude:search" content="Carta de Navidad en tono de humor con un ranking de seis regalos moteros, del Top 1 al Top 6, con foto de cada producto y enlace a la tienda. Portada roja con nieve animada, regalos que caen y rebotan, confeti al pinchar y etiquetas numeradas. Lista de deseos, wishlist navideña para Papá Noel y los Reyes Magos.">
+<meta name="claude:search" content="Carta de Navidad en tono de humor con un ranking de seis regalos moteros y un extra de camas para impresora 3D, del Top 1 al Top 6, con foto de cada producto y enlace a la tienda. Portada roja con nieve animada, regalos que caen y rebotan, confeti al pinchar y etiquetas numeradas. Lista de deseos, wishlist navideña para Papá Noel y los Reyes Magos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +82,14 @@ h1,h2,h3,.num{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;lette
 .jump a:first-child{background:var(--gold);color:#5a3b00}
 .jump a:first-child b{color:#5a3b00}
 .tag{scroll-margin-top:72px}
+.beds{padding-top:0;scroll-margin-top:64px}
+.grid.bedgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.bed .pic{aspect-ratio:1/1}
+.bed .txt{padding:14px 16px 16px}
+.bed h3{font-size:20px}
+.bed .tagline{font-size:14px;font-weight:800;color:light-dark(#0f4d36,#9fe0c3);margin:0}
+@media(max-width:1000px){.grid.bedgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid.bedgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bed .pic{aspect-ratio:1/1}.bed .txt{padding:10px 10px 12px}.bed h3{font-size:16px}.bed p{font-size:14px}.bed .btn{min-height:44px;font-size:15px;padding:8px}}
 .how{background:var(--pine);color:#fff}
 .how .lead{color:#cfe9dd}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
@@ -157,6 +165,14 @@ body{font-size:16px}
     </div>
   </section>
 
+  <section class="band list beds" id="camas">
+    <div class="wrap">
+      <h2>Extra: camas para la impresora</h2>
+      <p class="lead">Fuera del ranking. Son placas de 257 × 257 mm para la Bambu Lab A1, así que cualquiera de estas cuatro vale. Todas están en Amazon. Cada una cambia el acabado de la cara de abajo de las piezas, que es como cambiarle la ropa a la impresora.</p>
+      <div class="grid bedgrid" id="beds"></div>
+    </div>
+  </section>
+
   <section class="band how">
     <div class="wrap">
       <h2>Instrucciones para el reparto</h2>
@@ -211,8 +227,17 @@ document.getElementById("gifts").innerHTML=gifts.map((g,i)=>{
 <a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${g.mystery?"Descubrir el misterio":"Ver en "+esc(g.shop)}${g.price?` · <span class="price">${esc(g.price)}</span>`:""}</a></div></article>`;
 }).join("");
 
+const beds=[
+  {t:"Carbono + lisa PEO",tag:"Doble cara",url:"https://www.amazon.es/dp/B0FJR8S51R",price:"17,98 €",img:"img/cama_peo.jpg",alt:"Placa de impresión negra de doble cara con textura de carbono",d:"Una cara texturizada de carbono y otra lisa. La navaja suiza de las camas."},
+  {t:"Camuflaje y ondas PEY",tag:"Doble cara",url:"https://www.amazon.es/dp/B0DNJNH356",price:"15,99 €",img:"img/cama_camuflaje.jpg",alt:"Placa de impresión con patrón de camuflaje azul y ondas",d:"Camuflaje militar por un lado y ondas por el otro. Piezas que no se ven, literalmente."},
+  {t:"Diamante y fibra de carbono",tag:"Doble cara",url:"https://www.amazon.es/dp/B0DNJKZDBN",price:"22,99 €",img:"img/cama_diamante.jpg",alt:"Placa de impresión con patrón de diamante y fibra de carbono",d:"Brillo de joya en una cara y tejido de carbono mate en la otra. Para piezas que van de gala."},
+  {t:"Placa fría",tag:"Baja temperatura",url:"https://www.amazon.es/dp/B0H335TZNH",price:"20,79 €",img:"img/cama_fria.jpg",alt:"Placa de impresión fría de color azul",d:"PLA a 30–50 °C y piezas que salen al momento, sin esperar a que enfríe. Menos luz, más prisa."}
+];
+document.getElementById("beds").innerHTML=beds.map(b=>`<article class="tag bed"><div class="pic"><img src="${esc(b.img)}" alt="${esc(b.alt)}" loading="lazy"></div>
+<div class="txt"><p class="tagline">${esc(b.tag)}</p><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p>
+<a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener">Ver · <span class="price">${esc(b.price)}</span></a></div></article>`).join("");
 const short=["Camiseta","Antipinchazos","Puños","Candado","Compresor","Tapones"];
-document.getElementById("jump").innerHTML=gifts.map(g=>`<a href="#top-${g.r}"><b>${g.r}</b>${esc(short[g.r-1])}</a>`).join("");
+document.getElementById("jump").innerHTML=gifts.map(g=>`<a href="#top-${g.r}"><b>${g.r}</b>${esc(short[g.r-1])}</a>`).join("")+`<a href="#camas"><b>+</b>Camas</a>`;
 const t=document.getElementById("title");
 t.innerHTML=t.textContent.split(" ").map((w,i)=>`<span style="animation-delay:${i*.08}s">${esc(w)}</span>`).join(" ");
 
