@@ -57,3 +57,9 @@
   for = "/carta-navidad-x7k2m9/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Lista de deseos personal: sin enlaces desde la web y fuera de los buscadores
+[[headers]]
+  for = "/deseos-friki-q4v9t3/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista de deseos friki</title>
+<meta name="claude:search" content="Lista de deseos navideña de juegos de mesa y cosas frikis, con seis regalos en forma de cartas coleccionables con foto, precio, jugadores, duración y si están en stock, preventa o agotados. Incluye un dado de veinte caras que se tira al tocarlo, filtros por disponibilidad y enlaces a cada tienda. Wishlist de board games, carta a los Reyes Magos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: lista de deseos friki, con guiños de rol y de juegos de mesa
+   IDEA una caja de juego de mesa abierta: la tapa naranja arriba y dentro las cartas coleccionables, una por regalo
+   PICTURE un d20 grande que se tira al tocarlo, con meeples alrededor; cada regalo es una carta con su foto y sus estadísticas
+   COLOUR naranja de caja de juego dominante, tinta casi negra, verde azulado de apoyo, amarillo como acento
+   TYPE Bungee para titulares y números, Rubik para el texto
+   LAYOUT tapa: título y texto con el dado al lado (dado encima en móvil); filtros fijos; cartas en rejilla (una columna en móvil); reglas de la casa */
+:root{color-scheme:light dark;--top:light-dark(#ff6b35,#c84a1c);--top2:light-dark(#e2531f,#9e3812);--ink:light-dark(#1b1b1e,#f3efe9);--bg:light-dark(#fff8ef,#141416);--card:light-dark(#ffffff,#1f1f24);--teal:light-dark(#137d78,#4fc7bf);--gold:#ffc93c;--soft:light-dark(#5d5a57,#b9b4ad);--line:light-dark(#ecdfd0,#33333a);--photo:#f3efea}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.die-n{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.band{padding-block:clamp(26px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lid{background:var(--top);color:#fff;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.14) 1.5px,transparent 0);background-size:22px 22px;position:relative;overflow:hidden}
+.lid .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.lid h1{font-size:clamp(36px,6vw,66px);text-wrap:balance;text-shadow:3px 3px 0 var(--top2)}
+.lid p{font-size:18px;max-width:52ch;margin:14px 0 0;color:#fff4ec}
+.table{position:relative;display:grid;place-items:center;min-height:300px}
+.die{all:unset;cursor:pointer;width:min(240px,62vw);aspect-ratio:1;display:block;filter:drop-shadow(0 14px 0 rgba(0,0,0,.18));-webkit-tap-highlight-color:transparent}
+.die:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:20px}
+.die svg{width:100%;height:100%;overflow:visible}
+.die.roll svg{animation:roll .9s cubic-bezier(.2,.8,.25,1)}
+.die-n{font-size:56px}
+.verdict{margin-top:10px;min-height:3.2em;text-align:center;font-weight:800;font-size:17px;max-width:30ch}
+.hint{font-size:14px;color:#ffe3d4;text-align:center}
+.meeple{position:absolute;width:44px;animation:bob 3s ease-in-out infinite}
+.filters{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;min-height:42px;padding:6px 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Rubik,sans-serif;cursor:pointer;white-space:nowrap}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.list h2,.rules h2{font-size:clamp(28px,4vw,42px)}
+.lead{color:var(--soft);margin:8px 0 22px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);animation:deal .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s,box-shadow .25s}
+.card[hidden]{display:none}
+.kind{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:var(--teal);color:#fff;font-weight:800;font-size:14px}
+.kind .cost{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;background:var(--gold);color:#1b1b1e;border-radius:20px;padding:2px 12px;white-space:nowrap}
+.pic{position:relative;aspect-ratio:4/3;background:var(--photo);border-bottom:3px solid var(--ink)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .4s}
+.state{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:8px;border:2px solid #1b1b1e;background:#fff;color:#1b1b1e}
+.state.pre{background:var(--gold)}
+.state.out{background:#ffd6d6}
+.state.ok{background:#c9f2e4}
+.body{display:flex;flex-direction:column;gap:8px;padding:16px;flex:1}
+.card h3{font-size:22px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.stats li{font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--teal) 14%,transparent);white-space:nowrap}
+.body p{margin:0}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:10px}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn.main{flex:1 1 100%;background:var(--top);color:#fff;border-color:var(--top2)}
+.btn.alt{flex:1 1 40%;background:var(--card);color:var(--ink);font-size:14px}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.empty{padding:30px;text-align:center;color:var(--soft);border:2px dashed var(--line);border-radius:16px}
+.rules{background:var(--ink);color:var(--bg)}
+.rules ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:18px 0 0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.rules li::before{content:counter(r);display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--gold);color:#1b1b1e;font:20px Bungee,Impact,sans-serif}
+.rules b{display:block}
+footer{background:var(--top2);color:#fff;text-align:center;font-size:15px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@keyframes roll{0%{transform:rotate(0) scale(1)}40%{transform:rotate(400deg) scale(.82)}100%{transform:rotate(720deg) scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
+@keyframes deal{from{transform:translateY(30px) rotate(-3deg);opacity:0}}
+@media(hover:hover){.card:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:10px 10px 0 var(--ink)}.card:hover .pic img{transform:scale(1.06) rotate(-1deg)}.btn:hover{transform:translateY(-2px)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+.lid .wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+.lid h1{font-size:clamp(32px,10vw,42px)}
+.lid p{font-size:16px}
+.table{min-height:240px;margin-top:6px}
+.die{width:min(170px,48vw)}
+.grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.card{box-shadow:4px 4px 0 var(--ink)}
+.pic{aspect-ratio:16/10}
+.pic img{padding:8px}
+.body{gap:6px;padding:14px}
+.card h3{font-size:20px}
+.body p{font-size:15px}
+.btn{min-height:44px}
+.rules ol{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band lid">
+  <div class="wrap">
+    <div>
+      <h1>Lista de deseos: edición coleccionista</h1>
+      <p>Seis objetos legendarios para completar la colección este año. Cada carta dice cuánto cuesta, si se puede comprar ya y dónde. Nada de calcetines, y si regalas un juego de cartas, las fundas suman puntos de experiencia.</p>
+    </div>
+    <div class="table">
+      <svg class="meeple" style="left:4%;top:8%;--r:-14deg" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3a6 6 0 0 1 6 6c0 2-1 3.5-2 4.5 5 1 13 3 13 7 0 2-4 2-8 1l5 15H24l-4-8-4 8H6l5-15c-4 1-8 1-8-1 0-4 8-6 13-7-1-1-2-2.5-2-4.5a6 6 0 0 1 6-6Z" fill="#ffc93c" stroke="#1b1b1e" stroke-width="2"/></svg>
+      <svg class="meeple" style="right:6%;bottom:22%;--r:12deg;animation-delay:-1.4s" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3a6 6 0 0 1 6 6c0 2-1 3.5-2 4.5 5 1 13 3 13 7 0 2-4 2-8 1l5 15H24l-4-8-4 8H6l5-15c-4 1-8 1-8-1 0-4 8-6 13-7-1-1-2-2.5-2-4.5a6 6 0 0 1 6-6Z" fill="#4fc7bf" stroke="#1b1b1e" stroke-width="2"/></svg>
+      <button class="die" id="die" aria-label="Tirar el dado de veinte caras">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <polygon points="100,6 182,53 182,147 100,194 18,147 18,53" fill="#fff" stroke="#1b1b1e" stroke-width="6" stroke-linejoin="round"/>
+          <polygon points="100,46 160,150 40,150" fill="#ffc93c" stroke="#1b1b1e" stroke-width="5" stroke-linejoin="round"/>
+          <g stroke="#1b1b1e" stroke-width="4" stroke-linejoin="round" fill="none"><path d="M100 6 100 46M182 53 100 46M18 53 100 46M182 147 160 150M18 147 40 150M100 194 40 150M100 194 160 150M182 53 160 150M18 53 40 150"/></g>
+          <polygon points="100,6 182,53 100,46" fill="#000" opacity=".06"/><polygon points="182,53 182,147 160,150" fill="#000" opacity=".12"/><polygon points="100,194 160,150 182,147" fill="#000" opacity=".16"/>
+          <text id="dn" class="die-n" x="100" y="128" text-anchor="middle" fill="#1b1b1e">20</text>
+        </svg>
+      </button>
+      <div class="verdict" id="verdict" aria-live="polite">Toca el dado: tirada de acierto con el regalo</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <nav class="filters" aria-label="Filtrar regalos">
+    <button data-f="all" aria-pressed="true">Todos</button>
+    <button data-f="ok" aria-pressed="false">Se puede comprar ya</button>
+    <button data-f="pre" aria-pressed="false">Preventa</button>
+    <button data-f="out" aria-pressed="false">Agotado ahora</button>
+    <button data-f="mesa" aria-pressed="false">Juegos de mesa</button>
+    <button data-f="gaming" aria-pressed="false">Gaming</button>
+  </nav>
+
+  <section class="band list">
+    <div class="wrap">
+      <h2>El mazo de regalos</h2>
+      <p class="lead">Cada carta lleva su precio, para cuántas personas es, cuánto dura una partida y si está disponible. Si en la tienda del enlace no hay, también vale comprarlo en Amazon o en Goblin Trader cuando lo tengan.</p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Ninguna carta en este mazo. Prueba con otro filtro.</p>
+    </div>
+  </section>
+
+  <section class="band rules">
+    <div class="wrap">
+      <h2>Reglas de la casa</h2>
+      <ol>
+        <li><span><b>Las preventas cuentan.</b>Gamma Guild y City of Fury llegan a finales de enero de 2027. Vale envolver una nota que diga «te debo un juego»: se canjea igual de bien.</span></li>
+        <li><span><b>Agotado no es imposible.</b>Si la tienda no lo tiene, mira en Amazon o en Goblin Trader. Si nadie lo tiene, una nota también sirve.</span></li>
+        <li><span><b>Los tapetes de Final Girl son un accesorio.</b>No es un juego nuevo, es para mejorar las partidas del Final Girl.</span></li>
+        <li><span><b>El ratón, en blanco.</b>Es el Razer Basilisk V3 X HyperSpeed en color blanco, no otro modelo ni otro color.</span></li>
+        <li><span><b>Coordinad las tiradas.</b>Avisad entre vosotros de qué compra cada uno, que dos copias del mismo juego solo funcionan en las partidas de dos.</span></li>
+        <li><span><b>Fundas y dados extra.</b>Siempre bienvenidos como acompañamiento. Nunca sobran.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="band">Precios y disponibilidad consultados el 13 de diciembre de 2026. Pueden cambiar antes de que tires el dado.</footer>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const items=[
+  {id:"hoth",kind:"Juego de mesa",cat:"mesa",t:"Star Wars: La Batalla de Hoth",img:"img/hoth.jpg",alt:"Caja del juego Star Wars: La Batalla de Hoth",price:"44,96 €",state:"ok",stateTxt:"En stock",
+   stats:["2–4 jugadores","30 min","+8 años"],shop:"Mesa Redonda",url:"https://juegosdelamesaredonda.com/17558-star-wars-la-batalla-de-hoth-3558380129158.html",
+   d:"Imperio contra Rebelión en la nieve: órdenes, estrategia y AT-AT en partidas de media hora. Ideal para decidir quién friega los platos."},
+  {id:"tapetes",kind:"Accesorio",cat:"mesa",t:"Final Girl T2: set de tapetes",img:"img/tapetes.jpg",alt:"Caja del set de tapetes de Final Girl temporada 2",price:"24,26 €",state:"out",stateTxt:"Agotado ahora",
+   stats:["1 jugador","45 min","+14 años"],shop:"Mesa Redonda",url:"https://juegosdelamesaredonda.com/16426-final-girl-t2-set-de-tapetes-8436564814203.html",
+   d:"Tapetes de lujo para las partidas de Final Girl. Huir de un asesino en serie sobre la mesa desnuda no tenía glamour."},
+  {id:"gamma",kind:"Juego de cartas",cat:"mesa",t:"Gamma Guild + promo (edición Gamefound)",img:"img/gamma.jpg",alt:"Caja del juego Gamma Guild",price:"17,06 €",state:"pre",stateTxt:"Preventa · finales de enero",
+   stats:["1 jugador","25 min","+10 años"],shop:"Mesa Redonda",url:"https://juegosdelamesaredonda.com/18890-gamma-guild-castellano-promo-edicion-gamefound.html",
+   d:"Diriges un gremio de aventureros y hay que cumplir misiones antes de que la ciudad caiga en el caos. Como organizar la cena de Nochebuena, pero con espadas."},
+  {id:"fury",kind:"Juego de cartas",cat:"mesa",t:"City of Fury + promo (edición Gamefound)",img:"img/fury.jpg",alt:"Caja del juego City of Fury",price:"17,06 €",state:"pre",stateTxt:"Preventa · finales de enero",
+   stats:["1–2 jugadores","25 min","+10 años"],shop:"Mesa Redonda",url:"https://juegosdelamesaredonda.com/18887-city-of-fury-castellano-promo-edicion-gamefound.html",
+   d:"Los beat 'em up de recreativa en cartas, al estilo Streets of Rage, Final Fight o Double Dragon. Sin gastarse ni una moneda de veinte duros."},
+  {id:"solus",kind:"Juego de cartas",cat:"mesa",t:"Solus Lost",img:"img/solus.jpg",alt:"Caja del juego Solus Lost",price:"21,56 €",state:"out",stateTxt:"Agotado ahora",
+   stats:["1 jugador","30 min","+14 años"],shop:"Mesa Redonda",url:"https://juegosdelamesaredonda.com/19760-solus-lost-castellano-8495390998518.html",
+   d:"Solitario de exploración espacial: encontrar antiguos Homelinks, esquivar peligros alienígenas y volver a casa. Como el parking del centro comercial en diciembre."},
+  {id:"raton",kind:"Gaming",cat:"gaming",t:"Razer Basilisk V3 X HyperSpeed (blanco)",img:"img/raton.png",alt:"Ratón inalámbrico Razer Basilisk V3 X HyperSpeed en blanco",price:"41,31 €",state:"",stateTxt:"",
+   stats:["Inalámbrico","18 000 ppp","535 h de batería"],shop:"MediaMarkt",url:"https://www.mediamarkt.es/es/product/_raton-gaming-razer-basilisk-v3-x-hyperspeed-inalambrico-18000-ppp-535h-autonomia-450-ips-razer-chromatm-rgb-blanco-1628458.html",
+   d:"Ratón inalámbrico con luces RGB y batería para meses. Las luces no dan puntería, pero ayudan a echarle la culpa a otra cosa.",noAlt:true}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById("grid");
+grid.innerHTML=items.map((g,i)=>{
+  const amz="https://www.amazon.es/s?k="+encodeURIComponent(g.t.replace(/\(.*?\)|\+ promo/gi,"").trim());
+  const extra=g.noAlt?`<a class="btn alt" href="${amz}" target="_blank" rel="noopener">Buscar en Amazon</a>`:
+    `<a class="btn alt" href="${amz}" target="_blank" rel="noopener">Buscar en Amazon</a><a class="btn alt" href="https://www.goblintrader.es/" target="_blank" rel="noopener">Goblin Trader</a>`;
+  return `<article class="card" id="${g.id}" data-state="${g.state||"ok"}" data-cat="${g.cat}" style="animation-delay:${.1+i*.08}s">
+<div class="kind"><span>${esc(g.kind)}</span><span class="cost">${esc(g.price)}</span></div>
+<div class="pic"><img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="${i<3?"eager":"lazy"}">${g.stateTxt?`<span class="state ${g.state}">${esc(g.stateTxt)}</span>`:""}</div>
+<div class="body"><h3>${esc(g.t)}</h3><ul class="stats">${g.stats.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+<p>${esc(g.d)}</p>
+${g.state==="pre"?`<p class="note">Llega a finales de enero de 2027: para Reyes, mejor con una nota de «te debo un juego».</p>`:g.state==="out"?`<p class="note">Ahora mismo agotado en la tienda: prueba en Amazon o en Goblin Trader.</p>`:""}
+<div class="buy"><a class="btn main" href="${esc(g.url)}" target="_blank" rel="noopener">Ver en ${esc(g.shop)}</a>${extra}</div></div></article>`;
+}).join("");
+
+const empty=document.getElementById("empty");
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const f=b.dataset.f;let n=0;
+  grid.querySelectorAll(".card").forEach(c=>{const show=f==="all"||c.dataset.state===f||c.dataset.cat===f;c.hidden=!show;if(show)n++});
+  empty.hidden=n>0;
+}));
+
+const lines=[[1,1,"Pifia: has comprado el juego que ya estaba en la estantería."],[2,7,"Fallo. Mejor elige algo de la lista."],[8,13,"Acierto justo. Con fundas, acierto seguro."],[14,19,"¡Gran acierto! Cualquier carta de aquí triunfa."],[20,20,"¡Crítico! Lo que elijas, acertarás. Doble ración de turrón."]];
+const die=document.getElementById("die"),dn=document.getElementById("dn"),verdict=document.getElementById("verdict");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let busy=false;
+die.addEventListener("click",()=>{
+  if(busy)return;busy=true;die.classList.remove("roll");void die.offsetWidth;die.classList.add("roll");
+  const final=1+Math.floor(Math.random()*20);let k=0;
+  const spin=setInterval(()=>{dn.textContent=1+Math.floor(Math.random()*20);if(++k>8){clearInterval(spin);dn.textContent=final;
+    verdict.textContent=`Sacas un ${final}. `+lines.find(l=>final>=l[0]&&final<=l[1])[2];
+    if(final===20&&!calm){const r=die.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}busy=false}},calm?0:95);
+});
+
+const fx=document.getElementById("fx"),ctx=fx.getContext("2d");let bits=[],running=false;
+const burst=(x,y)=>{const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);
+  const pal=["#ffc93c","#ff6b35","#137d78","#ffffff","#1b1b1e"];
+  for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,sp=3+Math.random()*8;bits.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,c:pal[i%5],w:5+Math.random()*7,rot:Math.random()*6,life:80+Math.random()*30})}
+  if(!running){running=true;tick()}};
+const tick=()=>{ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.life-->0);
+  for(const b of bits){b.vy+=.25;b.vx*=.98;b.x+=b.vx;b.y+=b.vy;b.rot+=.2;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle=b.c;ctx.globalAlpha=Math.min(1,b.life/30);ctx.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);ctx.restore()}
+  if(bits.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,innerWidth,innerHeight)}};
+document.addEventListener("click",e=>{const b=e.target.closest(".btn.main");if(b&&!calm){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}});
+}
+</script>
+</body>
+</html>
