@@ -90,6 +90,12 @@ h1,h2,h3,.num{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;lette
 .bed .tagline{font-size:14px;font-weight:800;color:light-dark(#0f4d36,#9fe0c3);margin:0}
 @media(max-width:1000px){.grid.bedgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid.bedgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bed .pic{aspect-ratio:1/1}.bed .txt{padding:10px 10px 12px}.bed h3{font-size:16px}.bed p{font-size:14px}.bed .btn{min-height:44px;font-size:15px;padding:8px}}
+.tag.got .pic img{filter:grayscale(1);opacity:.55}
+.tag.got .txt{opacity:.7}
+.tag.got .btn{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.gotbadge{position:absolute;right:14px;top:14px;z-index:2;background:var(--pine);color:#fff;font-weight:800;font-size:15px;padding:6px 12px;border-radius:10px;transform:rotate(4deg);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.gotnote{font-size:14px;font-weight:700;color:light-dark(#0f4d36,#9fe0c3)}
+.jump a.gotchip{text-decoration:line-through;opacity:.6}
 .how{background:var(--pine);color:#fff}
 .how .lead{color:#cfe9dd}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
@@ -198,19 +204,19 @@ const gifts=[
   {r:1,t:"Camiseta PowerSkin 365",shop:"Powerwheelie",url:"https://powerwmoto.com/prendas-y-camisetas/38-88-camiseta-powerwheelie-powerskin-365.html#/2-tamano-m",price:"54,95 €",img:"img/camiseta.jpg",alt:"Camiseta térmica negra y roja Powerwheelie PowerSkin 365",chips:["Talla M","Térmica","Para la moto"],hot:"El número uno",
    d:"Camiseta técnica térmica: abriga en invierno, refresca en verano y no huele aunque te pases el día encima de la moto. Básicamente, magia con elastano.",
    why:"Además, con estos brazos cruzados uno parece que sabe lo que hace. Viene incluido (los brazos no)."},
-  {r:2,t:"Kit antipinchazos FixThatWheel",shop:"Amazon",url:"https://www.amazon.es/dp/B0G83XKQMJ",price:"36,99 €",img:"img/kit.jpg",alt:"Kit de reparación de pinchazos FixThatWheel abierto junto a su caja",chips:["CO₂","Tubeless","Cabe bajo el asiento"],hot:"Medalla de plata",
-   d:"Herramientas, mechas y cartuchos de CO₂ en un estuche compacto. Para que un pinchazo sea una anécdota y no una llamada a la grúa.",
-   why:"Lo más parecido a un seguro de vida para la rueda trasera."},
+  {r:2,t:"Spray antipinchazos Motul P3 Tyre Repair",shop:"Amazon",url:"https://www.amazon.es/dp/B00781XMZ4",price:"14,38 €",img:"img/motul.jpg",alt:"Spray antipinchazos Motul P3 Tyre Repair de 300 ml",chips:["Con cámara","300 ml","Sin herramientas"],hot:"Medalla de plata",
+   d:"Se enrosca en la válvula, sella el pinchazo y vuelve a inflar la rueda, con cámara o sin ella. Sin desmontar nada: lo justo para llegar al taller en vez de esperar a la grúa.",
+   why:"Mis ruedas llevan cámara, así que el kit de mechas no servía. Este sí. Si se agota, vale el mismo spray de Motul de otro vendedor."},
   {r:3,t:"Puños calefactables Oxford HotGrips Premium Touring",shop:"Amazon",url:"https://www.amazon.es/dp/B00FF6MQHY",price:"94,90 €",img:"img/punos.jpg?v=2",alt:"Caja de los puños calefactables Oxford HotGrips Premium Touring",chips:["Modelo OF691","5 niveles de calor","Para moto"],hot:"Bronce",
    d:"Calefacción en el manillar con cinco niveles. Las manos calentitas en enero y los guantes de invierno, por fin, jubilados.",
    why:"Porque mis dedos en diciembre tienen la sensibilidad de un palito de merluza congelado."},
-  {r:4,t:"Candado de disco con alarma REAPP",shop:"Amazon",url:"https://www.amazon.es/dp/B097PKT683",price:"25,99 €",img:"img/candado.jpg",alt:"Candado de disco amarillo REAPP con alarma, llaves y cable recordatorio naranja",chips:["110 dB","Pasador de 7 mm","Cable recordatorio"],
+  {r:4,got:true,t:"Candado de disco con alarma REAPP",shop:"Amazon",url:"https://www.amazon.es/dp/B097PKT683",price:"25,99 €",img:"img/candado.jpg",alt:"Candado de disco amarillo REAPP con alarma, llaves y cable recordatorio naranja",chips:["110 dB","Pasador de 7 mm","Cable recordatorio"],
    d:"Candado de disco amarillo chillón con sensor de movimiento: si alguien toca la moto, pita a 110 dB. Trae cable recordatorio de 1,5 m para no arrancar con él puesto.",
    why:"Para que el que intente llevarse la moto se lleve también un buen susto (y un dolor de oídos). Yo llevaré los tapones del Top 6."},
   {r:5,t:"Compresor ASMAX T10",shop:"Amazon",url:"https://www.amazon.es/dp/B0D67182M7",price:"52,24 €",img:"img/compresor.jpg",alt:"Compresor portátil ASMAX T10 con pantalla digital y sus boquillas",chips:["160 PSI","Pantalla digital","7500 mAh"],
    d:"Inflador recargable con manómetro digital y apagado automático: le pones la presión, lo enchufas a la válvula y se para solo. Vale para la moto, el coche, la bici y hasta el balón.",
    why:"Combo perfecto con el Top 2. Juntos son los Vengadores del pinchazo."},
-  {r:6,t:"Tapones Alpine MotoSafe Tour",shop:"Amazon",url:"https://www.amazon.es/dp/B0GMQ1TRKQ",price:"14,95 €",img:"img/tapones.jpg",alt:"Tapón para los oídos Alpine MotoSafe Tour",chips:["Tour 2026","−17 dB"],
+  {r:6,got:true,t:"Tapones Alpine MotoSafe Tour",shop:"Amazon",url:"https://www.amazon.es/dp/B0GMQ1TRKQ",price:"14,95 €",img:"img/tapones.jpg",alt:"Tapón para los oídos Alpine MotoSafe Tour",chips:["Tour 2026","−17 dB"],
    d:"Quitan el ruido del viento pero dejan oír el intercomunicador, el GPS y el motor. Reutilizables y con estuche.",
    why:"Para llegar al final del Tour 2026 oyendo algo más que un pitido."}
 ];
@@ -221,10 +227,10 @@ const pump=`<svg viewBox="0 0 200 200" role="img" aria-label="Dibujo de un compr
 document.getElementById("gifts").innerHTML=gifts.map((g,i)=>{
   const chips=(g.hot?`<span class="chip hot">${esc(g.hot)}</span>`:"")+g.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
   const pic=g.img?`<img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="${i<3?"eager":"lazy"}">`:g.mystery?mystery:g.lock?lock:pump;
-  return `<article id="top-${g.r}" class="tag${g.r===1?" first":""}" style="animation-delay:${.15+i*.1}s">
-<div class="pic"><div class="num" style="animation-delay:${-i*.6}s">${g.r}<span>Top ${g.r}</span></div>${pic}</div>
+  return `<article id="top-${g.r}" class="tag${g.r===1?" first":""}${g.got?" got":""}" style="animation-delay:${.15+i*.1}s">
+<div class="pic"><div class="num" style="animation-delay:${-i*.6}s">${g.r}<span>Top ${g.r}</span></div>${pic}${g.got?`<span class="gotbadge">Ya conseguido</span>`:""}</div>
 <div class="txt"><h3>${esc(g.t)}</h3><div class="chips">${chips}</div><p>${esc(g.d)}</p><p class="why">${esc(g.why)}</p>
-<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${g.mystery?"Descubrir el misterio":"Ver en "+esc(g.shop)}${g.price?` · <span class="price">${esc(g.price)}</span>`:""}</a></div></article>`;
+${g.got?`<p class="gotnote">Me lo compro con el regalo de mi tía. No hace falta que nadie más lo traiga.</p>`:""}<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${g.mystery?"Descubrir el misterio":"Ver en "+esc(g.shop)}${g.price?` · <span class="price">${esc(g.price)}</span>`:""}</a></div></article>`;
 }).join("");
 
 const beds=[
@@ -236,8 +242,8 @@ const beds=[
 document.getElementById("beds").innerHTML=beds.map(b=>`<article class="tag bed"><div class="pic"><img src="${esc(b.img)}" alt="${esc(b.alt)}" loading="lazy"></div>
 <div class="txt"><p class="tagline">${esc(b.tag)}</p><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p>
 <a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener">Ver · <span class="price">${esc(b.price)}</span></a></div></article>`).join("");
-const short=["Camiseta","Antipinchazos","Puños","Candado","Compresor","Tapones"];
-document.getElementById("jump").innerHTML=gifts.map(g=>`<a href="#top-${g.r}"><b>${g.r}</b>${esc(short[g.r-1])}</a>`).join("")+`<a href="#camas"><b>+</b>Camas</a>`;
+const short=["Camiseta","Spray Motul","Puños","Candado","Compresor","Tapones"];
+document.getElementById("jump").innerHTML=gifts.map(g=>`<a href="#top-${g.r}"${g.got?' class="gotchip"':""}><b>${g.r}</b>${esc(short[g.r-1])}</a>`).join("")+`<a href="#camas"><b>+</b>Camas</a>`;
 const t=document.getElementById("title");
 t.innerHTML=t.textContent.split(" ").map((w,i)=>`<span style="animation-delay:${i*.08}s">${esc(w)}</span>`).join(" ");
 
