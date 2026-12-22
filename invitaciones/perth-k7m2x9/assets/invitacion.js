@@ -225,7 +225,7 @@
     presentar(retraso);
     seguir.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, delay: retraso + 1700, fill: "backwards" });
   }
-  window.INVITACION = { dentro, amanecer, anochecer, titulos, petalos: (n) => petalos(n) };
+  window.INVITACION = { dentro, amanecer, anochecer, titulos, petalos: (n) => petalos(n), alBoton: (ms) => alBoton(ms) };
   if (!conSobre) puerta.addEventListener("click", abrirPuerta);
   $("#reabrir").addEventListener("click", () => {
     if (conSobre) { history.replaceState(null, "", location.pathname + location.search); location.reload(); return; }   // el sobre 3D se monta una vez por carga
@@ -241,14 +241,34 @@
     const d = a && document.getElementById(a.hash.slice(1));
     if (!d) return;
     ev.preventDefault();
-    d.scrollIntoView();     // salto directo: atravesar todo el día a la carrera marearía
-    const h = $("h2", d); if (h) { h.tabIndex = -1; h.style.outline = "none"; h.focus({ preventScroll: true }); }
+    const ir = () => {
+      d.scrollIntoView();   // sin recorrer la página: atravesar todo el día a la carrera marearía
+      const h = $("h2", d); if (h) { h.tabIndex = -1; h.style.outline = "none"; h.focus({ preventScroll: true }); }
+    };
+    if (d === confirmar && !quieto) pasoArco(ir); else ir();
   });
+  /* Paso a la confirmación: sube un arco como el de la pieza, rodeado de hojas doradas, y al pasar deja el formulario. */
+  let pasando = false;
+  function pasoArco(ir) {
+    if (pasando) return;
+    pasando = true;
+    const arco = document.createElement("div");
+    arco.className = "arco-paso"; arco.setAttribute("aria-hidden", "true");
+    arco.append($("#corona").content.cloneNode(true));
+    document.body.append(arco);
+    const alto = arco.offsetHeight, ms = 1700;
+    arco.animate([{ transform: `translateY(${innerHeight}px)` }, { transform: `translateY(${-alto}px)` }], { duration: ms, easing: "cubic-bezier(.45,.05,.4,1)", fill: "both" }).onfinish = () => { arco.remove(); pasando = false; };
+    hojasConArco(arco, 46);
+    if (S().suena()) S().tocar("desliza", .5);
+    // el cambio se hace cuando el arco tapa toda la pantalla
+    const mira = () => { const r = arco.getBoundingClientRect(); if (r.top + innerWidth * .75 <= 0) ir(); else requestAnimationFrame(mira); };
+    requestAnimationFrame(mira);
+  }
 
   /* ------------------------------------------------ PÉTALOS Y FUEGOS */
   const lienzo = $(".aire"), cx = lienzo.getContext("2d");
   const estilo = getComputedStyle(raiz), color = (k) => estilo.getPropertyValue(k).trim();
-  let volando = [], chispas = [], corriendo = false, previo = 0;
+  let volando = [], chispas = [], hojas = [], corriendo = false, previo = 0;
   function arrancar() {
     if (corriendo || quieto) return;
     const e = Math.min(2, devicePixelRatio || 1);
@@ -262,6 +282,40 @@
     const tonos = ["#FFFFFF", "#FBE3E0", "#F6CFCB", color("--lacre-cla")];
     for (let i = 0; i < cuantos; i++) volando.push({ x: Math.random() * innerWidth * 1.2 - innerWidth * .1, y: -30 - Math.random() * innerHeight * .9, v: 55 + Math.random() * 50, a: Math.random() * 6, g: .6 + Math.random(), r: 6 + Math.random() * 6, c: tonos[i % 4] });
     arrancar();
+  }
+  // hojas doradas: van de un sitio a otro dando vueltas (t de 0 a 1); "sitio" dice dónde están en cada momento
+  function hoja(retraso, dura, sitio, alLlegar) { hojas.push({ t: -retraso / dura, dura, sitio, alLlegar, r: 9 + Math.random() * 7, a: Math.random() * 6, g: 2 + Math.random() * 3 }); arrancar(); }
+  function alBoton(espera) {
+    const boton = $(".barra-si"), barra = $(".barra");
+    if (quieto || !boton) return;
+    setTimeout(() => {
+      const b = boton.getBoundingClientRect(), x1 = b.left + b.width / 2, y1 = innerHeight - 12 - barra.offsetHeight / 2;
+      let primera = true;
+      for (let i = 0; i < 40; i++) {
+        const f = i / 40 * 6.283, x0 = innerWidth / 2 + Math.cos(f) * innerWidth * (.3 + Math.random() * .35), y0 = innerHeight * (.05 + Math.random() * .4), fin = x1 + (Math.random() - .5) * b.width * .8;
+        hoja(i * 26, 1500 + Math.random() * 500, (t) => {
+          const k = suave(t), giro = f + t * 5, r = (1 - k) * Math.min(150, innerWidth * .28) * Math.sin(Math.PI * Math.min(1, t * 1.4 + .1));
+          return [x0 + (fin - x0) * k + Math.cos(giro) * r, y0 + (y1 - y0) * k * k + Math.sin(giro) * r * .5];
+        }, () => {
+          if (S().suena()) S().gota(i / 40, (fin / innerWidth - .5) * 1.2, false, 0, .8);
+          if (!primera) return;
+          primera = false;
+          boton.animate([{ transform: "none", boxShadow: "0 0 0 0 " + color("--detalle") }, { transform: "scale(1.045)", offset: .3 }, { transform: "none", boxShadow: "0 0 0 18px transparent" }], { duration: 1500, easing: "ease-out" });
+          if (S().suena()) S().tocar("brillo", .35);
+        });
+      }
+    }, espera);
+  }
+  function hojasConArco(arco, cuantas) {                      // acompañan el borde del arco mientras sube
+    for (let i = 0; i < cuantas; i++) {
+      const f = Math.random(), sep = 6 + Math.random() * 70, fase = Math.random() * 6.3;
+      let ultimo = null;
+      hoja(0, 1700, (t) => {
+        if (arco.isConnected) { const r = arco.getBoundingClientRect(); ultimo = [r.left + r.width / 2, r.top + r.width / 2, r.width / 2]; }
+        const [cx0, cy0, R] = ultimo, a = Math.PI * (1.02 + .96 * f) + Math.sin(t * 5 + fase) * .22, d = R + sep * (.5 + t);
+        return [cx0 + Math.cos(a) * d, cy0 + Math.sin(a) * d];
+      });
+    }
   }
   function fuegos(cuantos) {
     if (quieto) return;
@@ -281,13 +335,21 @@
       cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.scale(1, .45 + .5 * Math.abs(Math.sin(p.a * 1.7)));
       cx.fillStyle = p.c; cx.beginPath(); cx.moveTo(0, -p.r); cx.bezierCurveTo(p.r, -p.r * .6, p.r * .8, p.r, 0, p.r); cx.bezierCurveTo(-p.r * .8, p.r, -p.r, -p.r * .6, 0, -p.r); cx.fill(); cx.restore();
     }
+    for (const h of hojas) {
+      h.t += dt * 1000 / h.dura; h.a += h.g * dt;
+      if (h.t < 0) continue;
+      if (h.t >= 1) { if (h.alLlegar) h.alLlegar(); continue; }
+      const [x, y] = h.sitio(h.t), luz = Math.sin(h.a * 1.9);
+      cx.save(); cx.globalAlpha = Math.min(1, h.t * 8, (1 - h.t) * 8); cx.translate(x, y); cx.rotate(h.a); cx.scale(.35 + .65 * Math.abs(luz), 1);
+      cx.fillStyle = luz > 0 ? color("--detalle") : color("--detalle-osc"); cx.beginPath(); cx.moveTo(0, -h.r); cx.quadraticCurveTo(h.r * .62, -h.r * .1, 0, h.r); cx.quadraticCurveTo(-h.r * .62, -h.r * .1, 0, -h.r); cx.fill(); cx.restore();
+    }
     for (const c of chispas) {
       c.t += dt; const f = Math.exp(-1.6 * dt); c.vx *= f; c.vy = c.vy * f + 16 * dt; c.x += c.vx * dt; c.y += c.vy * dt;
       cx.globalAlpha = limita(1.9 - c.t, 0, 1); cx.fillStyle = c.c; cx.beginPath(); cx.arc(c.x, c.y, 2, 0, 7); cx.fill();
     }
     cx.globalAlpha = 1;
-    volando = volando.filter((p) => p.y < innerHeight + 20); chispas = chispas.filter((c) => c.t < 1.9);
-    if (volando.length || chispas.length) requestAnimationFrame(volar);
+    volando = volando.filter((p) => p.y < innerHeight + 20); chispas = chispas.filter((c) => c.t < 1.9); hojas = hojas.filter((h) => h.t < 1);
+    if (volando.length || chispas.length || hojas.length) requestAnimationFrame(volar);
     else { corriendo = false; lienzo.style.display = "none"; }
   }
   addEventListener("invitacion:confirmada", () => { petalos(60); if (S().suena()) S().tocar("brillo", .6); });

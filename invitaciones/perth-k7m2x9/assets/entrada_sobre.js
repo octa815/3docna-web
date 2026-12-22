@@ -47,7 +47,7 @@
   function amanece() {
     if (claro) return;
     claro = true;
-    web.amanecer(4200);
+    web.amanecer(3400);
     dispatchEvent(new CustomEvent("invitacion:amanece"));
     raiz.classList.add("amanece");
     if (!quieto) setTimeout(() => web.petalos(22), 1200);
@@ -56,8 +56,8 @@
     S.musica(true, 3.5);
     revelada = true;
     raiz.classList.add("revelado");
-    setTimeout(amanece, 700);
-    setTimeout(pasar, quieto ? 3500 : 6200);   // tiempo para verla; un toque lo adelanta
+    setTimeout(amanece, quieto ? 500 : 1100);        // antes, el fuego artificial se abre en la noche
+    setTimeout(pasar, quieto ? 3500 : 6500);   // tiempo para verla; un toque lo adelanta
   });
   function pasar() {
     if (pasando) return;
@@ -72,6 +72,7 @@
     }
     dispatchEvent(new CustomEvent("invitacion:marcha"));
     web.titulos(1500);
+    web.alBoton(1700);                          // el dorado que se va acaba en «Confirmar asistencia»
     setTimeout(() => web.dentro(true), 2300);
   }
   puerta.addEventListener("click", tocar);
