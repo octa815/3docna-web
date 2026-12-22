@@ -63,3 +63,9 @@
   for = "/deseos-friki-q4v9t3/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Muestra en inglés para Perth: sin enlaces desde la web y fuera de los buscadores
+[[headers]]
+  for = "/invitaciones/perth-k7m2x9/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//3DOCNA//Invitaciones//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:octavio-natalia-perth@3docna
+DTSTAMP:20261222T114334Z
+DTSTART:20271016T073000Z
+DTEND:20271016T153000Z
+SUMMARY:Octavio and Natalia’s wedding
+LOCATION:The Garden Chapel\, Example Road\, Swan Valley WA
+DESCRIPTION:Some days are meant to be shared with the people you love most. This is one of them.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:The wedding is tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
